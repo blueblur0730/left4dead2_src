@@ -1,0 +1,39 @@
+# Local build/verification scratch (build logs, fetched tools, runtime dumps)
+/.build_logs/
+*.log
+*.tlog
+
+# Visual Studio caches
+/.vs/
+*.suo
+*.sdf
+
+# MSVC compiler/linker intermediates
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.pch
+*.ipdb
+*.iobj
+*.bsc
+*.sbr
+*.lastbuildstate
+*.recipe
+
+# VPC-generated Visual Studio project files
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.vcxproj.vpc_crc
+*.vpc.sentinel
+
+# Module build output trees
+src/**/Release/
+src/**/Release_*/
+src/utils/xbox/matchscore/matchscore/obj/
+src/utils/xbox/matchscore/matchscore/bin/
+
+# Protoc output generated from protocol definitions
+src/vgui2/vgui_controls/generated_proto/

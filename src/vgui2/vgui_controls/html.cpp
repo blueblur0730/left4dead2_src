@@ -28,6 +28,7 @@
 #include "../vgui2/src/vgui_key_translation.h"
 
 #include "cef/include/internal/cef_types.h"
+
 #undef PostMessage
 #undef MessageBox
 

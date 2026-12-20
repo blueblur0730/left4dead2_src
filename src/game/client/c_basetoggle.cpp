@@ -26,6 +26,10 @@ IMPLEMENT_CLIENTCLASS_DT( C_BaseButton, DT_BaseButton, CBaseButton )
 	RecvPropBool( RECVINFO( m_usable ) ),
 END_RECV_TABLE()
 
+// L4D2 retail servers register script brush buttons under this network class.
+IMPLEMENT_CLIENTCLASS_DT( C_ScriptBaseButton, DT_ScriptBaseButton, CScriptBaseButton )
+END_RECV_TABLE()
+
 
 //--------------------------------------------------------------------------------------------------------
 bool C_BaseButton::IsPotentiallyUsable( void )

@@ -42,6 +42,7 @@ class KeyValues;
 class IKeyValuesDumpContext;
 typedef void * FileHandle_t;
 class CKeyValuesGrowableStringTable;
+class IKeyValuesSystem;
 
 
 // single byte identifies a xbox kv file in binary format
@@ -356,6 +357,12 @@ private:
 	char	   m_iDataType;
 	char	   m_bHasEscapeSequences; // true, if while parsing this KeyValue, Escape Sequences are used (default false)
 	char	   unused[2];
+
+	// Binary-layout fields present in the newer retail KeyValues objects.
+	// They precede the link pointers, so they must exist here even when the
+	// classic engine-wide KeyValuesSystem is used.
+	IKeyValuesSystem *m_pKeyValuesSystem;
+	bool m_bOwnsCustomKeyValuesSystem;
 
 	KeyValues *m_pPeer;	// pointer to next key in list
 	KeyValues *m_pSub;	// pointer to Start of a new sub key list

@@ -6,39 +6,18 @@
 
 $macro SRCDIR	"..\.."
 $Macro GAMENAME "left4dead2"
-$MACRO CEGGUID "A4ABE88C-9326-44d8-9CB7-B010AA12644F"
 
 $Include "client_base.vpc"
 
 $Configuration	"Debug"
 {
-	$PreLinkEvent	[$WIN32]
-	{
-		$CommandLine		"$(InputDir)\..\..\devtools\bin\mingle.exe -subst:$(ProjectDir)\..\..\devtools\bin\ceg\$CEGGUID\ceglib.lib -mingle:$(ProjectDir)\..\..\devtools\bin\ceg\$CEGGUID\ceglib.lib $(IntDir)\*.obj -log:$(IntDir)\mingle.log > $(IntDir)\functionorder.txt" "\n"
-		
-		$Description		"Mingle processes .obj files - changing Steamworks_TestSecret and Steamworks_SelfCheck references and generating function order file. Report problems to Neilk@valvesoftware.com"
-	}
 
-	$Linker	[$WIN32]
-	{
-		$AdditionalLibraryDirectories		"$BASE;$SRCDIR\devtools\bin\ceg\$CEGGUID"
-	}
 }
 
 $Configuration	"Release"
 {
-	$PreLinkEvent	[$WIN32]
-	{
-		$CommandLine		"if $QUOTE%SOURCE_LICENSEE%$QUOTE==$QUOTE$QUOTE $(InputDir)\..\..\devtools\bin\mingle.exe -subst:$(ProjectDir)\..\..\devtools\bin\ceg\$CEGGUID\ceglib.lib -mingle:$(ProjectDir)\..\..\devtools\bin\ceg\$CEGGUID\ceglib.lib $(IntDir)\*.obj -log:$(IntDir)\mingle.log > $(IntDir)\functionorder.txt" "\n"
-		
-		$Description		"Mingle processes .obj files - changing Steamworks_TestSecret and Steamworks_SelfCheck references and generating function order file. Report problems to Neilk@valvesoftware.com"
-	}
 	
 
-	$Linker	[$WIN32]
-	{
-		$AdditionalLibraryDirectories		"$BASE;$SRCDIR\devtools\bin\ceg\$CEGGUID"
-	}
 }
 
 
@@ -49,13 +28,15 @@ $Configuration
 	{
 		$AdditionalIncludeDirectories	".\terror;.\terror\vgui;$SRCDIR\game\shared\terror;.\cstrike;.\cstrike\vgui;..\..\game\shared\cstrike;$BASE"
 		$PreprocessorDefinitions		"$BASE;CSTRIKE_DLL;TERROR;TERRORANIMSTATE"
-		$PreprocessorDefinitions		"$BASE;USE_CEG" [$WIN32]		
 	}
 	
 	$Linker	[$WIN32]
 	{
-		$AdditionalDependencies		"$BASE;ceglib.lib;"
-		$FunctionOrder				"$(IntDir)\functionorder.txt"
+		// Prebuilt bitmap/third-party static libraries predate /SAFESEH and are not
+		// compatible with the v142 linker's SafeSEH validation. This is a local
+		// release build, so opt out of SafeSEH image generation explicitly.
+		$AdditionalOptions			"/ignore:4221 /SAFESEH:NO"
+		$AdditionalDependencies		"$BASE"
 	}
 	
 	$PreBuildEvent [$WIN32]
@@ -68,50 +49,18 @@ $Configuration
 							"$CRCCHECK"						
 	}
 	
-	$PreLinkEvent	[$WIN32]
-	{
-		$CommandLine		"if $QUOTE%SOURCE_LICENSEE%$QUOTE==$QUOTE$QUOTE $(InputDir)\..\..\devtools\bin\mingle.exe -subst:$(ProjectDir)\..\..\devtools\bin\ceg\$CEGGUID\ceglib.lib -mingle:$(ProjectDir)\..\..\devtools\bin\ceg\$CEGGUID\ceglib.lib $(IntDir)\*.obj -log:$(IntDir)\mingle.log > $(IntDir)\functionorder.txt" "\n"
-		
-		$Description		"Mingle processes .obj files - changing Steamworks_TestSecret and Steamworks_SelfCheck references and generating function order file. Report problems to Neilk@valvesoftware.com"
-	}
 	
 	$PostBuildEvent	[$WIN32]
 	{
-		$CommandLine	"if NOT exist $OUTBINDIR mkdir $OUTBINDIR" "\n" \
-						"if NOT $QUOTE%SOURCE_LICENSEE%$QUOTE==$QUOTE$QUOTE goto ValveStart" "\n" \
-						"if exist $OUTCEGDIR goto CegExists" "\n" \
-						"mkdir $OUTCEGDDIR" "\n" \
-						":CegExists" "\n" \
-						"call $SRCDIR\vpc_scripts\valve_p4_edit.cmd $OUTCEGDIR\$(TargetFileName).original $SRCDIR" "\n" \
-						"call $SRCDIR\vpc_scripts\valve_p4_edit.cmd $OUTCEGDIR\$(TargetFileName).stripped $SRCDIR" "\n" \
-						"call $SRCDIR\vpc_scripts\valve_p4_edit.cmd $OUTCEGDIR\$(TargetFileName).strips $SRCDIR" "\n"	
-						
-		// Dev version, embeds the CEG splits into the dll so it can run locally
-		$CommandLine	"$BASE" \										
-						"$(ProjectDir)\..\..\devtools\bin\drmpe -drm:$(TargetPath) -path:$(ProjectDir)\..\..\devtools\bin\ceg -drmout:$(TargetPath).ceg -output:$OUTCEGDIR -logfile:$(IntDir)\drmpe.log -drmclean" "\n" \
-						"copy $(TargetPath).ceg $(TargetPath)" "\n" [!$RETAIL]
+		// Local build: copy the freshly linked client to the game bin folder.
+		// CEG/drmpe and Perforce steps were removed for this source port.
+		$CommandLine	"if NOT exist $QUOTE$OUTBINDIR$QUOTE mkdir $QUOTE$OUTBINDIR$QUOTE" "\n" \
+						"copy /Y $QUOTE$(TargetPath)$QUOTE $QUOTE$OUTBINDIR\$(TargetFileName)$QUOTE" "\n" \
+						"if errorlevel 1 exit 1" "\n" \
+						"if exist $QUOTE$(TargetDir)$QUOTE$(TargetName).map copy /Y $QUOTE$(TargetDir)$QUOTE$(TargetName).map $QUOTE$OUTBINDIR\$(TargetName).map$QUOTE" "\n" \
+						"if exist $QUOTE$(TargetDir)$QUOTE$(TargetName).pdb copy /Y $QUOTE$(TargetDir)$QUOTE$(TargetName).pdb $QUOTE$OUTBINDIR\$(TargetName).pdb$QUOTE" "\n"
 
-		// Buildbot doesn't try to embed the CEG splits
-		$CommandLine	"$BASE" \										
-						"$(ProjectDir)\..\..\devtools\bin\drmpe -split:$(TargetPath) -path:$(ProjectDir)\..\..\devtools\bin\ceg -output:$OUTCEGDIR -logfile:$(IntDir)\drmpe.log -drmclean" "\n" [$RETAIL]
-
-		$CommandLine	"$BASE" \
-						:ValveStart" "\n" \
-						"call $SRCDIR\vpc_scripts\valve_p4_edit.cmd $OUTBINDIR\$(TargetFileName) $SRCDIR" "\n" \
-						"copy $QUOTE$(TargetDir)$QUOTE$(TargetFileName) $OUTBINDIR\$(TargetFileName)" "\n" \
-						"if ERRORLEVEL 1 goto BuildEventFailed" "\n" \
-						"if exist $QUOTE$(TargetDir)$QUOTE$(TargetName).map copy $QUOTE$(TargetDir)$QUOTE$(TargetName).map $OUTBINDIR\$(TargetName).map" "\n" \
-						"call $SRCDIR\vpc_scripts\valve_p4_edit.cmd $OUTBINDIR\$(TargetName).pdb $SRCDIR" "\n" \
-						"copy $QUOTE$(TargetDir)$QUOTE$(TargetName).pdb $OUTBINDIR\$(TargetName).pdb" "\n" \
-						"if ERRORLEVEL 1 goto BuildEventFailed" "\n" \
-						"goto BuildEventOK" "\n" \
-						":BuildEventFailed" "\n" \
-						"echo *** ERROR! PostBuildStep FAILED for $(ProjectName)! EXE or DLL is probably running. ***" "\n" \
-						"del /q $QUOTE$(TargetDir)$QUOTE$(TargetFileName)" "\n" \
-						"exit 1" "\n" \
-						":BuildEventOK" "\n"
-
-		$Description	"CEG the file, and copy resultant files to perforce locations.  Report problems with drmpe.exe to Neilk@valvesoftware.com"
+		$Description	"Copy the built client binary (with PDB/map when present) to the game bin directory."
 	}
 }
 

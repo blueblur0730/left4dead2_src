@@ -158,6 +158,7 @@ BEGIN_NETWORK_TABLE_NOBASE( CTerrorGameRules, DT_TerrorGameRules )
 		RecvPropBool( RECVINFO( m_bIsTransitioningToNextMap ) ),
 		RecvPropBool( RECVINFO( m_bIsVersusVoteRestarting ) ),
 		RecvPropBool( RECVINFO( m_bChallengeModeActive ) ),
+		RecvPropBool( RECVINFO( m_bWaterSlowdownEnabled ) ),
 		RecvPropInt( RECVINFO( m_iSacrificeEscapees ) ),
 		RecvPropFloat( RECVINFO( m_flHoldoutCooldownEndTime ) ),
 		RecvPropArray3( RECVINFO_ARRAY( m_iScriptedHUDInts ), RecvPropInt( RECVINFO( m_iScriptedHUDInts[0] ) ) ),
@@ -207,6 +208,7 @@ BEGIN_NETWORK_TABLE_NOBASE( CTerrorGameRules, DT_TerrorGameRules )
 		SendPropBool( SENDINFO( m_bIsTransitioningToNextMap ) ),
 		SendPropBool( SENDINFO( m_bIsVersusVoteRestarting ) ),		
 		SendPropBool( SENDINFO( m_bChallengeModeActive ) ),
+		SendPropBool( SENDINFO( m_bWaterSlowdownEnabled ) ),
 		SendPropInt( SENDINFO( m_iSacrificeEscapees ), -1, SPROP_UNSIGNED ),
 		SendPropFloat( SENDINFO( m_flHoldoutCooldownEndTime ) ),
 		SendPropArray3( SENDINFO_ARRAY3( m_iScriptedHUDInts ), SendPropInt( SENDINFO_ARRAY( m_iScriptedHUDInts ), 16 ) ),
@@ -509,6 +511,7 @@ CTerrorGameRules::CTerrorGameRules()
 	m_bAreTeamsFlipped = false;
 	m_bInSecondHalfOfRound = false;
 	m_bIsTransitioningToNextMap = false;
+	m_bWaterSlowdownEnabled = true; // Water slowdown is enabled unless a game mode disables it.
 	
 	m_bIsDedicatedServer = engine->IsDedicatedServer();
 
@@ -4504,7 +4507,7 @@ public:
 		// We need to do a one time force load of the vpk content system. We need to do this
 		// after the other systems have init'd because the client will reload the HUD scheme
 		// and it will crash unless the proper systems are ready. 
-		engine->ManageAddonsForActiveSession( false, NULL, NULL );
+		engine->ManageAddonsForActiveSession( false, NULL, NULL, false );
 	}
 
 	// Unsubscribe from match making events
@@ -4549,7 +4552,7 @@ public:
 				}
 			}
 
-			engine->ManageAddonsForActiveSession( event->GetBool( "vanilla" ), szMissionConfig, szModeConfig );
+			engine->ManageAddonsForActiveSession( event->GetBool( "vanilla" ), szMissionConfig, szModeConfig, false );
 		}
 	}
 };

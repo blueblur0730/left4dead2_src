@@ -679,7 +679,9 @@ public:
 	// Is the client allowed to connect to "secure" servers?
 	virtual bool IsSecureServersAllowed() = 0;
 
-	virtual void ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode ) = 0;
+	// The retail engine (2.2.0.4 and newer) also pushes a fourth bool here.
+	// It is cleaned up by the engine implementer, so this prototype must match.
+	virtual void ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode, bool bIsMutation ) = 0;
 };
 
 

@@ -23,6 +23,10 @@ typedef int HKeySymbol;
 class IKeyValuesSystem
 {
 public:
+	// L4D2 runtime compatibility: the current retail vstdlib object has a
+	// virtual destructor as slot 0, shifting all following methods by one.
+	virtual ~IKeyValuesSystem() {}
+
 	// registers the size of the KeyValues in the specified instance
 	// so it can build a properly sized memory pool for the KeyValues objects
 	// the sizes will usually never differ but this is for versioning safety

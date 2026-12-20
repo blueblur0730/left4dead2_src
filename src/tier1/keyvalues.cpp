@@ -444,6 +444,9 @@ void KeyValues::Init()
 
 	m_pExpressionGetSymbolProc = NULL;
 
+	m_pKeyValuesSystem = NULL;
+	m_bOwnsCustomKeyValuesSystem = false;
+
 	// for future proof
 	memset( unused, 0, sizeof(unused) );
 }
@@ -3316,6 +3319,5 @@ bool CKeyValuesDumpContextAsDevMsg::KvWriteText( char const *szText )
 	}
 	return true;
 }
-
 
 
