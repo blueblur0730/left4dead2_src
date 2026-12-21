@@ -32,6 +32,6 @@ CSysModule *FileSystem_LoadModule(const char *path);
 void FileSystem_UnloadModule(CSysModule *pModule);
 
 void FileSystem_SetWhitelistSpewFlags();
-void FileSystem_ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode );
+void FileSystem_ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode, bool bIsMutation = false );
 
 #endif // FILESYSTEM_ENGINE_H

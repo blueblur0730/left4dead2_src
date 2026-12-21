@@ -1829,9 +1829,9 @@ public:
 		::RefreshScreenIfNecessary();
 	}
 
-	virtual void ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode )
+	virtual void ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode, bool bIsMutation )
 	{
-		FileSystem_ManageAddonsForActiveSession( bIsVanilla, pMissionName, pGameMode );
+		FileSystem_ManageAddonsForActiveSession( bIsVanilla, pMissionName, pGameMode, bIsMutation );
 	}
 
 private:

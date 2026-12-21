@@ -799,8 +799,11 @@ struct ResourceLocker
 // In general, custom content comes first, then base game content, then custom campaigns.
 // If we're playing a custom campaign, that gets moved before the base content and after the custom content.
 // If this is a vanilla server, then all custom content is removed. Custom campaigns are still valid.
-void FileSystem_ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode )
+void FileSystem_ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode, bool bIsMutation )
 {
+	// Compatibility with the 2.2.0.4+ interface. The older addon ordering
+	// code in this tree does not have a separate mutation path yet.
+	(void)bIsMutation;
 	if ( IsX360() || !g_pFileSystem )
 		return;
 
@@ -1030,7 +1033,7 @@ static void FileSystem_UpdateAddonSearchPaths( void )
 		}
 	}
 
-	FileSystem_ManageAddonsForActiveSession( false, NULL, NULL );
+	FileSystem_ManageAddonsForActiveSession( false, NULL, NULL, false );
 }
 
 // Need to prevent players from running this command while connected to a game. They could cheat and change the order of the addons

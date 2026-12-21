@@ -729,7 +729,7 @@ public:
 	// Is the client allowed to connect to "secure" servers?
 	virtual bool IsSecureServersAllowed() { return Host_IsSecureServerAllowed(); }
 
-	virtual void ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode ) { 	FileSystem_ManageAddonsForActiveSession( bIsVanilla, pMissionName, pGameMode ); }
+	virtual void ManageAddonsForActiveSession( bool bIsVanilla, const char *pMissionName, const char *pGameMode, bool bIsMutation ) { 	FileSystem_ManageAddonsForActiveSession( bIsVanilla, pMissionName, pGameMode, bIsMutation ); }
 };
 
 
