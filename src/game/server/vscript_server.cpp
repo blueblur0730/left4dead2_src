@@ -34,6 +34,7 @@
 #ifdef TERROR
 #include "director.h"
 #include "director_challenge.h"
+#include "terrorgamerules.h"
 #endif
 #if defined( _WIN32 ) || defined ( POSIX )
 #include "vscript_server_nut.h"
@@ -1397,6 +1398,11 @@ static int Script_GetFrameCount( void )
 	return gpGlobals->framecount;
 }
 
+static bool Script_HasPlayerControlledZombies( void )
+{
+	return CTerrorGameRules::HasPlayerControlledZombies();
+}
+
 //-----------------------------------------------------------------------------
 //
 //-----------------------------------------------------------------------------
@@ -1520,6 +1526,7 @@ bool VScriptServerInit()
 				ScriptRegisterFunctionNamed( g_pScriptVM, Script_ReapplyInfectedFlags, "ReapplyInfectedFlags", "Apply passed flags to passed infected or all commons if 2nd param is null" );
 
 				ScriptRegisterFunctionNamed( g_pScriptVM, Script_GetFrameCount, "GetFrameCount", "Returns the engines current frame count" );
+				ScriptRegisterFunctionNamed( g_pScriptVM, Script_HasPlayerControlledZombies, "HasPlayerControlledZombies", "Does the current game mode have humans playing as zombies?" );
 
 #ifdef TERROR // @TODO: get rid of this pattern [2/13/2009 tom]
 				g_pScriptVM->RegisterInstance( TheDirector, "Director" );

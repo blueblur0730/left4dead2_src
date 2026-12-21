@@ -346,6 +346,7 @@ public:
 
 	const char *GetGameMode();
 	const char *GetGameModeBase();
+	const char *GetMapName();
 	bool IsSinglePlayerGame();
 	bool IsPlayingOnConsole();
 

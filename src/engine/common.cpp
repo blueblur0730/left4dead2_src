@@ -1042,7 +1042,7 @@ void COM_InitAudioPaths()
 				continue;
 			}
 
-			if ( Q_stricmp( pLocation, "hl2" ) == 0 || Q_stricmp( pLocation, "update" ) == 0 )
+			if ( Q_stricmp( pLocation, "hl2" ) == 0 )
 				continue;
 
 			char path[MAX_PATH];
