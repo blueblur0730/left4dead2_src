@@ -11,7 +11,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectName>Client (Left 4 Dead 2)</ProjectName>
+    <ProjectName>client (Left 4 Dead 2)</ProjectName>
     <ProjectGuid>{FC5B03F7-ADC4-90E3-7FE7-F935194ACF42}</ProjectGuid>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -62,7 +62,13 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <PreBuildEvent>
-      <Command>del $(IntDir)\*.temp&#x0D;&#x0A;del $(IntDir)\*.substitutions*&#x0D;&#x0A;if EXIST ..\..\..\game\left4dead2\bin\$(TargetFileName) for /f &quot;delims=&quot; %%A in (&apos;attrib &quot;..\..\..\game\left4dead2\bin\$(TargetFileName)&quot;&apos;) do set valveTmpIsReadOnly=&quot;%%A&quot;&#x0D;&#x0A;set valveTmpIsReadOnlyLetter=%valveTmpIsReadOnly:~6,1%&#x0D;&#x0A;if &quot;%valveTmpIsReadOnlyLetter%&quot;==&quot;R&quot; del /q &quot;$(TargetDir)&quot;$(TargetFileName)&#x0D;&#x0A;if exist ..\..\devtools\bin\vpc.exe ..\..\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj&#x0D;&#x0A;if ERRORLEVEL 1 exit 1</Command>
+      <Command>del $(IntDir)\*.temp
+del $(IntDir)\*.substitutions*
+if EXIST ..\..\..\game\left4dead2\bin\$(TargetFileName) for /f "delims=" %%A in ('attrib "..\..\..\game\left4dead2\bin\$(TargetFileName)"') do set valveTmpIsReadOnly="%%A"
+set valveTmpIsReadOnlyLetter=%valveTmpIsReadOnly:~6,1%
+if "%valveTmpIsReadOnlyLetter%"=="R" del /q "$(TargetDir)"$(TargetFileName)
+if exist ..\..\devtools\bin\vpc.exe ..\..\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj
+if ERRORLEVEL 1 exit 1</Command>
     </PreBuildEvent>
     <ClCompile>
       <AdditionalOptions>/MP</AdditionalOptions>
@@ -109,7 +115,8 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)/$(TargetName).pdb</ProgramDatabaseFile>
       <SubSystem>Windows</SubSystem>
-      <BaseAddress> </BaseAddress>
+      <BaseAddress>
+      </BaseAddress>
       <TargetMachine>MachineX86</TargetMachine>
       <LinkErrorReporting>PromptImmediately</LinkErrorReporting>
     </Link>
@@ -125,14 +132,25 @@
     </Bscmake>
     <PostBuildEvent>
       <Message>Copy the built client binary (with PDB/map when present) to the game bin directory.</Message>
-      <Command>if NOT exist &quot;..\..\..\game\left4dead2\bin&quot; mkdir &quot;..\..\..\game\left4dead2\bin&quot;&#x0D;&#x0A;copy /Y &quot;$(TargetPath)&quot; &quot;..\..\..\game\left4dead2\bin\$(TargetFileName)&quot;&#x0D;&#x0A;if errorlevel 1 exit 1&#x0D;&#x0A;if exist &quot;$(TargetDir)&quot;$(TargetName).map copy /Y &quot;$(TargetDir)&quot;$(TargetName).map &quot;..\..\..\game\left4dead2\bin\$(TargetName).map&quot;&#x0D;&#x0A;if exist &quot;$(TargetDir)&quot;$(TargetName).pdb copy /Y &quot;$(TargetDir)&quot;$(TargetName).pdb &quot;..\..\..\game\left4dead2\bin\$(TargetName).pdb&quot;&#x0D;&#x0A;</Command>
+      <Command>if NOT exist "..\..\..\game\left4dead2\bin" mkdir "..\..\..\game\left4dead2\bin"
+copy /Y "$(TargetPath)" "..\..\..\game\left4dead2\bin\$(TargetFileName)"
+if errorlevel 1 exit 1
+if exist "$(TargetDir)"$(TargetName).map copy /Y "$(TargetDir)"$(TargetName).map "..\..\..\game\left4dead2\bin\$(TargetName).map"
+if exist "$(TargetDir)"$(TargetName).pdb copy /Y "$(TargetDir)"$(TargetName).pdb "..\..\..\game\left4dead2\bin\$(TargetName).pdb"
+</Command>
     </PostBuildEvent>
     <CustomBuildStep>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <PreBuildEvent>
-      <Command>del $(IntDir)\*.temp&#x0D;&#x0A;del $(IntDir)\*.substitutions*&#x0D;&#x0A;if EXIST ..\..\..\game\left4dead2\bin\$(TargetFileName) for /f &quot;delims=&quot; %%A in (&apos;attrib &quot;..\..\..\game\left4dead2\bin\$(TargetFileName)&quot;&apos;) do set valveTmpIsReadOnly=&quot;%%A&quot;&#x0D;&#x0A;set valveTmpIsReadOnlyLetter=%valveTmpIsReadOnly:~6,1%&#x0D;&#x0A;if &quot;%valveTmpIsReadOnlyLetter%&quot;==&quot;R&quot; del /q &quot;$(TargetDir)&quot;$(TargetFileName)&#x0D;&#x0A;if exist ..\..\devtools\bin\vpc.exe ..\..\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj&#x0D;&#x0A;if ERRORLEVEL 1 exit 1</Command>
+      <Command>del $(IntDir)\*.temp
+del $(IntDir)\*.substitutions*
+if EXIST ..\..\..\game\left4dead2\bin\$(TargetFileName) for /f "delims=" %%A in ('attrib "..\..\..\game\left4dead2\bin\$(TargetFileName)"') do set valveTmpIsReadOnly="%%A"
+set valveTmpIsReadOnlyLetter=%valveTmpIsReadOnly:~6,1%
+if "%valveTmpIsReadOnlyLetter%"=="R" del /q "$(TargetDir)"$(TargetFileName)
+if exist ..\..\devtools\bin\vpc.exe ..\..\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj
+if ERRORLEVEL 1 exit 1</Command>
     </PreBuildEvent>
     <ClCompile>
       <AdditionalOptions>/MP /d2Zi+</AdditionalOptions>
@@ -184,7 +202,8 @@
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>false</EnableCOMDATFolding>
-      <BaseAddress> </BaseAddress>
+      <BaseAddress>
+      </BaseAddress>
       <TargetMachine>MachineX86</TargetMachine>
       <LinkErrorReporting>PromptImmediately</LinkErrorReporting>
     </Link>
@@ -200,7 +219,12 @@
     </Bscmake>
     <PostBuildEvent>
       <Message>Copy the built client binary (with PDB/map when present) to the game bin directory.</Message>
-      <Command>if NOT exist &quot;..\..\..\game\left4dead2\bin&quot; mkdir &quot;..\..\..\game\left4dead2\bin&quot;&#x0D;&#x0A;copy /Y &quot;$(TargetPath)&quot; &quot;..\..\..\game\left4dead2\bin\$(TargetFileName)&quot;&#x0D;&#x0A;if errorlevel 1 exit 1&#x0D;&#x0A;if exist &quot;$(TargetDir)&quot;$(TargetName).map copy /Y &quot;$(TargetDir)&quot;$(TargetName).map &quot;..\..\..\game\left4dead2\bin\$(TargetName).map&quot;&#x0D;&#x0A;if exist &quot;$(TargetDir)&quot;$(TargetName).pdb copy /Y &quot;$(TargetDir)&quot;$(TargetName).pdb &quot;..\..\..\game\left4dead2\bin\$(TargetName).pdb&quot;&#x0D;&#x0A;</Command>
+      <Command>if NOT exist "..\..\..\game\left4dead2\bin" mkdir "..\..\..\game\left4dead2\bin"
+copy /Y "$(TargetPath)" "..\..\..\game\left4dead2\bin\$(TargetFileName)"
+if errorlevel 1 exit 1
+if exist "$(TargetDir)"$(TargetName).map copy /Y "$(TargetDir)"$(TargetName).map "..\..\..\game\left4dead2\bin\$(TargetName).map"
+if exist "$(TargetDir)"$(TargetName).pdb copy /Y "$(TargetDir)"$(TargetName).pdb "..\..\..\game\left4dead2\bin\$(TargetName).pdb"
+</Command>
     </PostBuildEvent>
     <CustomBuildStep>
     </CustomBuildStep>
@@ -1812,10 +1836,14 @@
   <ItemGroup>
     <CustomBuild Include="client_left4dead2.vpc">
       <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Running VPC CRC Check - client_left4dead2.vpc</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">if exist $SRCDIR\devtools\bin\vpc.exe $SRCDIR\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj&#x0D;&#x0A;if ERRORLEVEL 1 exit 1&#x0D;&#x0A;echo crc_complete &gt; $(MSBuildProjectDirectory)\client_left4dead2.vpc.sentinel</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">if exist $SRCDIR\devtools\bin\vpc.exe $SRCDIR\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj
+if ERRORLEVEL 1 exit 1
+echo crc_complete &gt; $(MSBuildProjectDirectory)\client_left4dead2.vpc.sentinel</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(MSBuildProjectDirectory)\client_left4dead2.vpc.sentinel</Outputs>
       <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Running VPC CRC Check - client_left4dead2.vpc</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">if exist $SRCDIR\devtools\bin\vpc.exe $SRCDIR\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj&#x0D;&#x0A;if ERRORLEVEL 1 exit 1&#x0D;&#x0A;echo crc_complete &gt; $(MSBuildProjectDirectory)\client_left4dead2.vpc.sentinel</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">if exist $SRCDIR\devtools\bin\vpc.exe $SRCDIR\devtools\bin\vpc.exe -crc2 client_left4dead2.vcxproj
+if ERRORLEVEL 1 exit 1
+echo crc_complete &gt; $(MSBuildProjectDirectory)\client_left4dead2.vpc.sentinel</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(MSBuildProjectDirectory)\client_left4dead2.vpc.sentinel</Outputs>
     </CustomBuild>
   </ItemGroup>
