@@ -22,8 +22,27 @@
 *.lastbuildstate
 *.recipe
 
-# VPC-generated Visual Studio project files
+# Visual Studio projects: VPC output is ignored by default.
+# Only the curated projects referenced by Left4Dead2.sln are checked in.
 *.vcxproj
+!/src/bitmap/bitmap.vcxproj
+!/src/bonesetup/bonesetup.vcxproj
+!/src/choreoobjects/choreoobjects.vcxproj
+!/src/dmxloader/dmxloader.vcxproj
+!/src/engine/engine.vcxproj
+!/src/game/client/client_left4dead2.vcxproj
+!/src/game/server/server_left4dead2.vcxproj
+!/src/mathlib/mathlib.vcxproj
+!/src/particles/particles.vcxproj
+!/src/raytrace/raytrace.vcxproj
+!/src/responselib/responselib.vcxproj
+!/src/tier1/tier1.vcxproj
+!/src/tier2/tier2.vcxproj
+!/src/tier3/tier3.vcxproj
+!/src/vgui2/matsys_controls/matsys_controls.vcxproj
+!/src/vgui2/vgui_controls/vgui_controls.vcxproj
+
+# Visual Studio project companion files
 *.vcxproj.filters
 *.vcxproj.user
 *.vcxproj.vpc_crc
