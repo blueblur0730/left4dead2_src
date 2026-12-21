@@ -32,6 +32,8 @@
 !/src/engine/engine.vcxproj
 !/src/game/client/client_left4dead2.vcxproj
 !/src/game/server/server_left4dead2.vcxproj
+!/src/launcher/launcher.vcxproj
+!/src/launcher_main/launcher_main.vcxproj
 !/src/mathlib/mathlib.vcxproj
 !/src/particles/particles.vcxproj
 !/src/raytrace/raytrace.vcxproj

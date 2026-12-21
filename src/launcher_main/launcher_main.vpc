@@ -118,6 +118,6 @@ $Project "launcher_main"
 	$Folder "Resources" [$WIN32]
 	{
 		$File	"launcher_main.rc"
-		$File	"$OUTBINDIR\left4dead2.ico"
+		$File	"$SRCDIR\launcher\res\launcher.ico"
 	}
 }

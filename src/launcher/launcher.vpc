@@ -87,6 +87,7 @@ $Project "launcher"
 	$folder	"Link Libraries"
 	{
 		$Lib	appframework
+		$Lib	mathlib
 		$Lib	tier2
 		$Lib	tier3
 		$Implib steam_api [$WIN32||$POSIX]

@@ -49,8 +49,36 @@ $attrRule = '* filter=lfs diff=lfs merge=lfs -text'
 if (-not (Test-Path -LiteralPath $attrPath) -or ((Get-Content -LiteralPath $attrPath -Raw).Trim() -ne $attrRule)) {
     Set-Content -LiteralPath $attrPath -Value $attrRule -Encoding Ascii
 }
-& $git.Source -C $libRoot lfs pull
-if ($LASTEXITCODE -ne 0) { throw 'git lfs pull failed in src/lib. Check network access to the LFS endpoint and retry.' }
+# Only materialize archives needed by these projects. The library repository
+# contains many unrelated archives, and rebuilt archives replace some tracked
+# paths in src/lib, so an unrestricted `git lfs pull` is unnecessary.
+$lfsLibraries = @(
+    'win32/release/VS2010/libprotobuf.lib',
+    'public/bitmap.lib', 'public/bonesetup.lib', 'public/choreoobjects.lib',
+    'public/dmxloader.lib', 'common/fileextd.lib', 'public/mathlib.lib',
+    'public/matsys_controls.lib', 'public/npsclient.lib', 'public/particles.lib',
+    'public/raytrace.lib', 'public/steam_api.lib', 'public/tier0.lib',
+    'public/tier1.lib', 'public/tier2.lib', 'public/tier3.lib',
+    'public/vgui_controls.lib', 'public/videocfg.lib', 'public/vstdlib.lib'
+)
+$missingLibraries = @(
+    foreach ($relative in $lfsLibraries) {
+        $file = Join-Path $libRoot ($relative -replace '/', '\')
+        $isPointer = (Test-Path -LiteralPath $file -PathType Leaf) -and
+            ((Get-Item -LiteralPath $file).Length -lt 1024) -and
+            ((Get-Content -LiteralPath $file -TotalCount 1) -eq 'version https://git-lfs.github.com/spec/v1')
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or $isPointer) { $relative }
+    }
+)
+if ($missingLibraries.Count -gt 0) {
+    Write-Host "    Materializing $($missingLibraries.Count) required LFS libraries"
+    foreach ($relative in $missingLibraries) {
+        & $git.Source -C $libRoot lfs pull "--include=$relative"
+        if ($LASTEXITCODE -ne 0) { throw "git lfs pull failed for $relative. Check network access to the LFS endpoint and retry." }
+    }
+} else {
+    Write-Host '    Required LFS libraries are already materialized.'
+}
 
 Write-Step 'Installing the three prebuilt v142 compatibility libraries'
 $deps = Join-Path $root 'build-support\win32-v142'
@@ -89,9 +117,10 @@ Write-Host "    v142:    $($v142.FullName)"
 Write-Host "    Jobs:    $Jobs"
 
 Write-Step 'Rebuilding Left4Dead2.sln (Release | Win32)'
-# Rebuild all 16 projects: the 13 static-library projects must be produced with
-# the same v142 runtime as engine/server/client. The legacy VPC events are off
-# in the curated project files, so editing/building is confined to this tree.
+# Rebuild all 18 projects: the 13 static-library projects must be produced with
+# the same v142 runtime as the five runtime targets (engine, server, client,
+# launcher and launcher_main). The legacy VPC events are off in the curated
+# project files, so editing/building is confined to this tree.
 & $msbuild (Join-Path $root 'Left4Dead2.sln') /nologo "/m:$Jobs" /t:Rebuild /v:minimal /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0
 if ($LASTEXITCODE -ne 0) { throw "MSBuild failed with exit code $LASTEXITCODE." }
 
@@ -99,7 +128,9 @@ Write-Step 'Build artifacts'
 $artifacts = @(
     'src\engine\Release\engine.dll',
     'src\game\server\Release_left4dead2\server.dll',
-    'src\game\client\Release_left4dead2\client.dll'
+    'src\game\client\Release_left4dead2\client.dll',
+    'src\launcher\Release\launcher.dll',
+    'src\launcher_main\Release\left4dead2.exe'
 )
 foreach ($relative in $artifacts) {
     $file = Join-Path $root $relative

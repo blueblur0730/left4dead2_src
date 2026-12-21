@@ -19,3 +19,8 @@ build.cmd
 脚本会自动初始化子模块、拉取依赖库，并执行 `Release | Win32` 全量构建。
 
 使用 PowerShell 时运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1`；需要限制并行任务数时添加 `-Jobs N`。
+
+## 构建产物
+
+- 核心模块：`src\engine\Release\engine.dll`、`src\game\server\Release_left4dead2\server.dll`、`src\game\client\Release_left4dead2\client.dll`。
+- 启动模块：`src\launcher\Release\launcher.dll` 和 `src\launcher_main\Release\left4dead2.exe`。后者是启动壳，会加载 `bin\launcher.dll` 的 `LauncherMain`，并非完整游戏客户端。
