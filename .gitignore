@@ -1,6 +1,7 @@
 # Local build/verification scratch (build logs, fetched tools, runtime dumps)
 /.build_logs/
 /.build_tmp/
+/build/
 *.log
 *.tlog
 *.binlog

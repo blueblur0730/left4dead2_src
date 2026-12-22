@@ -16,7 +16,7 @@ cd left4dead2_src
 build.cmd
 ```
 
-脚本会自动初始化子模块、拉取依赖库，并对 `Left4Dead2.sln` 执行 `Release | Win32` 全量重建。
+脚本会自动初始化子模块、拉取依赖库，并对 `Left4Dead2.sln` 执行 `Release | Win32` 全量重建，成功后按游戏的 `bin`、`left4dead2\bin` 目录结构将全部 DLL 放入根目录 `build\`。
 
 也可直接使用 PowerShell：
 

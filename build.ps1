@@ -136,39 +136,59 @@ Write-Step 'Rebuilding Left4Dead2.sln (Release | Win32)'
 & $msbuild (Join-Path $root 'Left4Dead2.sln') /nologo "/m:$Jobs" /t:Rebuild /v:minimal /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0
 if ($LASTEXITCODE -ne 0) { throw "MSBuild failed with exit code $LASTEXITCODE." }
 
-Write-Step 'Build artifacts'
+Write-Step 'Collecting build artifacts'
 $artifacts = @(
-    'src\engine\Release\engine.dll',
-    'src\game\server\Release_left4dead2\server.dll',
-    'src\game\client\Release_left4dead2\client.dll',
-    'src\launcher\Release\launcher.dll',
-    'src\launcher_main\Release\left4dead2.exe',
-    'src\datacache\Release\datacache.dll',
-    'src\filesystem\Release_Stdio\filesystem_stdio.dll',
-    'src\gameui\Release\gameui.dll',
-    'src\inputsystem\Release\inputsystem.dll',
-    'src\materialsystem\Release\materialsystem.dll',
-    'src\materialsystem\shaderapiempty\Release\shaderapiempty.dll',
-    'src\materialsystem\shaderapidx9\Release\shaderapidx9.dll',
-    'src\materialsystem\stdshaders\Release_dbg\stdshader_dbg.dll',
-    'src\materialsystem\stdshaders\Release_dx9\stdshader_dx9.dll',
-    'src\scenefilecache\Release\scenefilecache.dll',
-    'src\serverbrowser\Release\serverbrowser.dll',
-    'src\soundemittersystem\Release\soundemittersystem.dll',
-    'src\soundsystem\Release\soundsystem.dll',
-    'src\studiorender\Release\studiorender.dll',
-    'src\tier0\Release\tier0.dll',
-    'src\engine\voice_codecs\miles\Release\vaudio_miles.dll',
-    'src\engine\voice_codecs\speex\Release\vaudio_speex.dll',
-    'src\vgui2\src\Release\vgui2.dll',
-    'src\vguimatsurface\Release\vguimatsurface.dll',
-    'src\vscript\Release\vscript.dll',
-    'src\vstdlib\Release\vstdlib.dll'
+    @{ Source = 'src\engine\Release\engine.dll';                                   Stage = 'bin\engine.dll' }
+    @{ Source = 'src\game\server\Release_left4dead2\server.dll';                   Stage = 'left4dead2\bin\server.dll' }
+    @{ Source = 'src\game\client\Release_left4dead2\client.dll';                   Stage = 'left4dead2\bin\client.dll' }
+    @{ Source = 'src\launcher\Release\launcher.dll';                               Stage = 'bin\launcher.dll' }
+    @{ Source = 'src\launcher_main\Release\left4dead2.exe' }
+    @{ Source = 'src\datacache\Release\datacache.dll';                             Stage = 'bin\datacache.dll' }
+    @{ Source = 'src\filesystem\Release_Stdio\filesystem_stdio.dll';               Stage = 'bin\filesystem_stdio.dll' }
+    @{ Source = 'src\gameui\Release\gameui.dll';                                   Stage = 'bin\gameui.dll' }
+    @{ Source = 'src\inputsystem\Release\inputsystem.dll';                         Stage = 'bin\inputsystem.dll' }
+    @{ Source = 'src\materialsystem\Release\materialsystem.dll';                   Stage = 'bin\materialsystem.dll' }
+    @{ Source = 'src\materialsystem\shaderapiempty\Release\shaderapiempty.dll';    Stage = 'bin\shaderapiempty.dll' }
+    @{ Source = 'src\materialsystem\shaderapidx9\Release\shaderapidx9.dll';        Stage = 'bin\shaderapidx9.dll' }
+    @{ Source = 'src\materialsystem\stdshaders\Release_dbg\stdshader_dbg.dll';    Stage = 'bin\stdshader_dbg.dll' }
+    @{ Source = 'src\materialsystem\stdshaders\Release_dx9\stdshader_dx9.dll';    Stage = 'bin\stdshader_dx9.dll' }
+    @{ Source = 'src\scenefilecache\Release\scenefilecache.dll';                   Stage = 'bin\scenefilecache.dll' }
+    @{ Source = 'src\serverbrowser\Release\serverbrowser.dll';                     Stage = 'bin\serverbrowser.dll' }
+    @{ Source = 'src\soundemittersystem\Release\soundemittersystem.dll';           Stage = 'bin\soundemittersystem.dll' }
+    @{ Source = 'src\soundsystem\Release\soundsystem.dll';                         Stage = 'bin\soundsystem.dll' }
+    @{ Source = 'src\studiorender\Release\studiorender.dll';                       Stage = 'bin\studiorender.dll' }
+    @{ Source = 'src\tier0\Release\tier0.dll';                                     Stage = 'bin\tier0.dll' }
+    @{ Source = 'src\engine\voice_codecs\miles\Release\vaudio_miles.dll';          Stage = 'bin\vaudio_miles.dll' }
+    @{ Source = 'src\engine\voice_codecs\speex\Release\vaudio_speex.dll';          Stage = 'bin\vaudio_speex.dll' }
+    @{ Source = 'src\vgui2\src\Release\vgui2.dll';                                 Stage = 'bin\vgui2.dll' }
+    @{ Source = 'src\vguimatsurface\Release\vguimatsurface.dll';                   Stage = 'bin\vguimatsurface.dll' }
+    @{ Source = 'src\vscript\Release\vscript.dll';                                 Stage = 'bin\vscript.dll' }
+    @{ Source = 'src\vstdlib\Release\vstdlib.dll';                                 Stage = 'bin\vstdlib.dll' }
 )
-foreach ($relative in $artifacts) {
+foreach ($artifact in $artifacts) {
+    $relative = $artifact.Source
     $file = Join-Path $root $relative
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Expected output is missing: $relative" }
     $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
     Write-Host ("    {0}  {1,10:N0} bytes  SHA-256 {2}" -f $relative, (Get-Item -LiteralPath $file).Length, $hash)
+}
+
+# Collect the compiled DLLs in a standalone tree that mirrors their locations
+# in the game directory. Only DLLs are staged; no game assets or PDBs are copied.
+$dllArtifacts = @($artifacts | Where-Object { $_.Stage })
+$stagingRoot = Join-Path $root 'build'
+Write-Step "Staging $($dllArtifacts.Count) DLLs in build\"
+foreach ($artifact in $dllArtifacts) {
+    $source = Join-Path $root $artifact.Source
+    $destination = Join-Path $stagingRoot $artifact.Stage
+    $destinationDirectory = Split-Path -Parent $destination
+    if (-not (Test-Path -LiteralPath $destinationDirectory -PathType Container)) {
+        New-Item -ItemType Directory -Path $destinationDirectory -Force | Out-Null
+    }
+    Copy-Item -LiteralPath $source -Destination $destination -Force
+    $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+    $destinationHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
+    if ($sourceHash -ne $destinationHash) { throw "Staged DLL does not match its build output: $($artifact.Stage)" }
+    Write-Host "    $($artifact.Stage)"
 }
 Write-Host 'Build completed successfully.' -ForegroundColor Green
