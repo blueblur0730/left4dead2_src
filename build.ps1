@@ -54,6 +54,7 @@ if (-not (Test-Path -LiteralPath $attrPath) -or ((Get-Content -LiteralPath $attr
 # paths in src/lib, so an unrestricted `git lfs pull` is unnecessary.
 $lfsLibraries = @(
     'win32/release/VS2010/libprotobuf.lib',
+    'common/vc8/cryptlib.lib',
     'public/bitmap.lib', 'public/bonesetup.lib', 'public/choreoobjects.lib',
     'public/dmxloader.lib', 'common/fileextd.lib', 'public/mathlib.lib',
     'public/matsys_controls.lib', 'public/npsclient.lib', 'public/particles.lib',
@@ -113,13 +114,22 @@ $v142 = Get-ChildItem -LiteralPath $tools -Directory -ErrorAction SilentlyContin
     Sort-Object Name -Descending |
     Select-Object -First 1
 if (-not $v142) { throw 'The v142 toolset was not found. In Visual Studio Installer, add "MSVC v142 - VS 2019 C++ x64/x86 build tools (latest)".' }
+# shaderapidx9 uses ATL headers and atls.lib. They are not shipped with v142;
+# atl-compat.props selects the newest installed toolset that provides them.
+# The VS 2022 v143 C++ tools normally include ATL, while the compiler remains v142.
+$atl = Get-ChildItem -LiteralPath $tools -Directory -ErrorAction SilentlyContinue |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'atlmfc\include\atlcomtime.h') -PathType Leaf } |
+    Sort-Object Name -Descending |
+    Select-Object -First 1
+if (-not $atl) { throw 'ATL headers/libs were not found. In Visual Studio Installer, add "C++ ATL for latest v143 build tools (x86 & x64)". The projects still compile with v142.' }
 if ($Jobs -lt 1) { $Jobs = 1 }
 Write-Host "    MSBuild: $msbuild"
 Write-Host "    v142:    $($v142.FullName)"
+Write-Host "    ATL:     $($atl.FullName)"
 Write-Host "    Jobs:    $Jobs"
 
 Write-Step 'Rebuilding Left4Dead2.sln (Release | Win32)'
-# Rebuild all 35 projects: 13 static libraries and 22 runtime targets. The
+# Rebuild all 39 projects: 13 static libraries and 26 runtime targets. The
 # static libraries must be produced with the same v142 runtime as the runtime
 # targets. The legacy VPC events are off in the curated project files, so
 # editing/building is confined to this tree.
@@ -135,9 +145,11 @@ $artifacts = @(
     'src\launcher_main\Release\left4dead2.exe',
     'src\datacache\Release\datacache.dll',
     'src\filesystem\Release_Stdio\filesystem_stdio.dll',
+    'src\gameui\Release\gameui.dll',
     'src\inputsystem\Release\inputsystem.dll',
     'src\materialsystem\Release\materialsystem.dll',
     'src\materialsystem\shaderapiempty\Release\shaderapiempty.dll',
+    'src\materialsystem\shaderapidx9\Release\shaderapidx9.dll',
     'src\materialsystem\stdshaders\Release_dbg\stdshader_dbg.dll',
     'src\materialsystem\stdshaders\Release_dx9\stdshader_dx9.dll',
     'src\scenefilecache\Release\scenefilecache.dll',
@@ -145,6 +157,8 @@ $artifacts = @(
     'src\soundemittersystem\Release\soundemittersystem.dll',
     'src\soundsystem\Release\soundsystem.dll',
     'src\studiorender\Release\studiorender.dll',
+    'src\tier0\Release\tier0.dll',
+    'src\engine\voice_codecs\miles\Release\vaudio_miles.dll',
     'src\engine\voice_codecs\speex\Release\vaudio_speex.dll',
     'src\vgui2\src\Release\vgui2.dll',
     'src\vguimatsurface\Release\vguimatsurface.dll',

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    The shaderapidx9 code uses ATL from the installed Visual C++ toolset.
+    The project stays on the v142 compiler, while these inputs come from the
+    installed toolset that actually ships ATL (VS 2022's v143). No machine-
+    specific toolset version or drive path is hard-coded here.
+  -->
+  <PropertyGroup>
+    <!--
+      ATL is not part of the v142 compiler toolset. Pick the newest installed
+      MSVC toolset directory (the VS 2022 one that ships ATL), rather than
+      hard-coding a machine-specific path or version.
+    -->
+    <_L4D2MsvcRoots>$([System.IO.Directory]::GetDirectories('$(VCInstallDir)Tools\MSVC'))</_L4D2MsvcRoots>
+    <_L4D2AtlToolset>$([System.Text.RegularExpressions.Regex]::Replace('$(_L4D2MsvcRoots)', '^.*;', ''))</_L4D2AtlToolset>
+    <L4D2AtlIncludeDir>$(_L4D2AtlToolset)\atlmfc\include</L4D2AtlIncludeDir>
+    <L4D2AtlLibDir>$(_L4D2AtlToolset)\atlmfc\lib\x86</L4D2AtlLibDir>
+  </PropertyGroup>
+</Project>

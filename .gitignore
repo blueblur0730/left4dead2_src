@@ -35,15 +35,18 @@
 !/src/datacache/datacache.vcxproj
 !/src/dmxloader/dmxloader.vcxproj
 !/src/engine/engine.vcxproj
+!/src/engine/voice_codecs/miles/vaudio_miles.vcxproj
 !/src/engine/voice_codecs/speex/vaudio_speex.vcxproj
 !/src/filesystem/filesystem_stdio.vcxproj
 !/src/game/client/client_left4dead2.vcxproj
 !/src/game/server/server_left4dead2.vcxproj
+!/src/gameui/gameui.vcxproj
 !/src/inputsystem/inputsystem.vcxproj
 !/src/launcher/launcher.vcxproj
 !/src/launcher_main/launcher_main.vcxproj
 !/src/materialsystem/materialsystem.vcxproj
 !/src/materialsystem/shaderapiempty/shaderapiempty.vcxproj
+!/src/materialsystem/shaderapidx9/shaderapidx9.vcxproj
 !/src/materialsystem/stdshaders/stdshader_dbg.vcxproj
 !/src/materialsystem/stdshaders/stdshader_dx9.vcxproj
 !/src/mathlib/mathlib.vcxproj
@@ -55,6 +58,7 @@
 !/src/soundemittersystem/soundemittersystem.vcxproj
 !/src/soundsystem/soundsystem.vcxproj
 !/src/studiorender/studiorender.vcxproj
+!/src/tier0/tier0.vcxproj
 !/src/tier1/tier1.vcxproj
 !/src/tier2/tier2.vcxproj
 !/src/tier3/tier3.vcxproj
