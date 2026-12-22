@@ -8,6 +8,11 @@
 #include "sqstring.h"
 #include "sqcompiler.h"
 #include "sqlexer.h"
+// UCRT's precompiled headers may define the debug iterator machinery even
+// in Release.  Keep memdbgon.h from disabling the allocator in that case.
+#if !defined(_DEBUG) && defined(_INC_CRTDBG)
+#undef _INC_CRTDBG
+#endif
 #if defined(VSCRIPT_DLL_EXPORT) || defined(VSQUIRREL_TEST)
 #include "memdbgon.h"
 #endif

@@ -16,7 +16,7 @@ cd left4dead2_src
 build.cmd
 ```
 
-脚本会自动初始化子模块、拉取依赖库，并执行 `Release | Win32` 全量构建。
+脚本会自动初始化子模块、拉取依赖库，并执行 `Release | Win32` 全量构建（13 个静态库、22 个运行模块）。
 
 使用 PowerShell 时运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1`；需要限制并行任务数时添加 `-Jobs N`。
 

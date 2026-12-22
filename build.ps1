@@ -59,7 +59,9 @@ $lfsLibraries = @(
     'public/matsys_controls.lib', 'public/npsclient.lib', 'public/particles.lib',
     'public/raytrace.lib', 'public/steam_api.lib', 'public/tier0.lib',
     'public/tier1.lib', 'public/tier2.lib', 'public/tier3.lib',
-    'public/vgui_controls.lib', 'public/videocfg.lib', 'public/vstdlib.lib'
+    'public/vgui_controls.lib', 'public/videocfg.lib', 'public/vstdlib.lib',
+    'common/mss32.lib', 'public/vpklib.lib', 'public/shaderlib.lib',
+    'public/vgui_surfacelib.lib'
 )
 $missingLibraries = @(
     foreach ($relative in $lfsLibraries) {
@@ -117,10 +119,10 @@ Write-Host "    v142:    $($v142.FullName)"
 Write-Host "    Jobs:    $Jobs"
 
 Write-Step 'Rebuilding Left4Dead2.sln (Release | Win32)'
-# Rebuild all 18 projects: the 13 static-library projects must be produced with
-# the same v142 runtime as the five runtime targets (engine, server, client,
-# launcher and launcher_main). The legacy VPC events are off in the curated
-# project files, so editing/building is confined to this tree.
+# Rebuild all 35 projects: 13 static libraries and 22 runtime targets. The
+# static libraries must be produced with the same v142 runtime as the runtime
+# targets. The legacy VPC events are off in the curated project files, so
+# editing/building is confined to this tree.
 & $msbuild (Join-Path $root 'Left4Dead2.sln') /nologo "/m:$Jobs" /t:Rebuild /v:minimal /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0
 if ($LASTEXITCODE -ne 0) { throw "MSBuild failed with exit code $LASTEXITCODE." }
 
@@ -130,7 +132,24 @@ $artifacts = @(
     'src\game\server\Release_left4dead2\server.dll',
     'src\game\client\Release_left4dead2\client.dll',
     'src\launcher\Release\launcher.dll',
-    'src\launcher_main\Release\left4dead2.exe'
+    'src\launcher_main\Release\left4dead2.exe',
+    'src\datacache\Release\datacache.dll',
+    'src\filesystem\Release_Stdio\filesystem_stdio.dll',
+    'src\inputsystem\Release\inputsystem.dll',
+    'src\materialsystem\Release\materialsystem.dll',
+    'src\materialsystem\shaderapiempty\Release\shaderapiempty.dll',
+    'src\materialsystem\stdshaders\Release_dbg\stdshader_dbg.dll',
+    'src\materialsystem\stdshaders\Release_dx9\stdshader_dx9.dll',
+    'src\scenefilecache\Release\scenefilecache.dll',
+    'src\serverbrowser\Release\serverbrowser.dll',
+    'src\soundemittersystem\Release\soundemittersystem.dll',
+    'src\soundsystem\Release\soundsystem.dll',
+    'src\studiorender\Release\studiorender.dll',
+    'src\engine\voice_codecs\speex\Release\vaudio_speex.dll',
+    'src\vgui2\src\Release\vgui2.dll',
+    'src\vguimatsurface\Release\vguimatsurface.dll',
+    'src\vscript\Release\vscript.dll',
+    'src\vstdlib\Release\vstdlib.dll'
 )
 foreach ($relative in $artifacts) {
     $file = Join-Path $root $relative

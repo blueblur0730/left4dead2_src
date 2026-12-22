@@ -1,0 +1,534 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="4.0">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>vscript</ProjectName>
+    <ProjectGuid>{AA93A75A-4110-C28B-CC6A-914379C90659}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <TargetName>vscript</TargetName>
+    <PlatformToolset>v142</PlatformToolset>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <TargetName>vscript</TargetName>
+    <PlatformToolset>v142</PlatformToolset>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.\Debug\</IntDir>
+    <ExecutablePath Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\devtools\vstools;$(ExecutablePath);$(Path)</ExecutablePath>
+    <PreBuildEventUseInBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</PreBuildEventUseInBuild>
+    <PreLinkEventUseInBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</PreLinkEventUseInBuild>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</GenerateManifest>
+    <PostBuildEventUseInBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</PostBuildEventUseInBuild>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.\Release\</IntDir>
+    <ExecutablePath Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\devtools\vstools;$(ExecutablePath);$(Path)</ExecutablePath>
+    <PreBuildEventUseInBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</PreBuildEventUseInBuild>
+    <PreLinkEventUseInBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</PreLinkEventUseInBuild>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</GenerateManifest>
+    <PostBuildEventUseInBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PreBuildEvent>
+      <Command>if EXIST ..\..\game\bin\$(TargetFileName) for /f "delims=" %%A in ('attrib "..\..\game\bin\$(TargetFileName)"') do set valveTmpIsReadOnly="%%A"
+set valveTmpIsReadOnlyLetter=%valveTmpIsReadOnly:~6,1%
+if "%valveTmpIsReadOnlyLetter%"=="R" del /q "$(TargetDir)"$(TargetFileName)
+if exist ..\devtools\bin\vpc.exe ..\devtools\bin\vpc.exe -crc2 vscript.vcxproj
+if ERRORLEVEL 1 exit 1</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <AdditionalOptions>/MP</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <ExceptionHandling>false</ExceptionHandling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AssemblerListingLocation>$(IntDir)/</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)/</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)/</ProgramDataBaseFileName>
+      <GenerateXMLDocumentationFiles>false</GenerateXMLDocumentationFiles>
+      <BrowseInformation>false</BrowseInformation>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <BrowseInformationFile>$(IntDir)/</BrowseInformationFile>
+      <ErrorReporting>Prompt</ErrorReporting>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE</PreprocessorDefinitions>
+      <Culture>1033</Culture>
+    </ResourceCompile>
+    <PreLinkEvent>
+    </PreLinkEvent>
+    <Link>
+      <AdditionalOptions> /ignore:4221</AdditionalOptions>
+      <AdditionalDependencies>;shell32.lib;user32.lib;advapi32.lib;gdi32.lib;comdlg32.lib;ole32.lib</AdditionalDependencies>
+      <ShowProgress>NotSet</ShowProgress>
+      <OutputFile>$(OutDir)\vscript.dll</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <AdditionalLibraryDirectories>..\lib\common;..\lib\public</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>libc;libcd;libcmt</IgnoreSpecificDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(IntDir)/$(TargetName).pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <BaseAddress> </BaseAddress>
+      <TargetMachine>MachineX86</TargetMachine>
+      <LinkErrorReporting>PromptImmediately</LinkErrorReporting>
+    </Link>
+    <Manifest>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </Manifest>
+    <Xdcmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </Xdcmake>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>$(OutDir)/vscript.bsc</OutputFile>
+    </Bscmake>
+    <PostBuildEvent>
+      <Message>Publishing to ..\..\game\bin</Message>
+      <Command>if exist ..\..\game\bin goto ValveStart
+mkdir ..\..\game\bin
+:ValveStart
+call ..\vpc_scripts\valve_p4_edit.cmd ..\..\game\bin\$(TargetFileName) ..
+copy "$(TargetDir)"$(TargetFileName) ..\..\game\bin\$(TargetFileName)
+if ERRORLEVEL 1 goto BuildEventFailed
+if exist "$(TargetDir)"$(TargetName).map copy "$(TargetDir)"$(TargetName).map ..\..\game\bin\$(TargetName).map
+call ..\vpc_scripts\valve_p4_edit.cmd ..\..\game\bin\$(TargetName).pdb ..
+copy "$(TargetDir)"$(TargetName).pdb ..\..\game\bin\$(TargetName).pdb
+if ERRORLEVEL 1 goto BuildEventFailed
+goto BuildEventOK
+:BuildEventFailed
+echo *** ERROR! PostBuildStep FAILED for $(ProjectName)! EXE or DLL is probably running. ***
+del /q "$(TargetDir)"$(TargetFileName)
+exit 1
+:BuildEventOK
+
+if "%SOURCE_LICENSEE%"=="" call ..\devtools\bin\vsign.exe -signvalve ..\..\game\bin\$(TargetFileName)
+</Command>
+    </PostBuildEvent>
+    <CustomBuildStep>
+    </CustomBuildStep>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PreBuildEvent>
+      <Command>if EXIST ..\..\game\bin\$(TargetFileName) for /f "delims=" %%A in ('attrib "..\..\game\bin\$(TargetFileName)"') do set valveTmpIsReadOnly="%%A"
+set valveTmpIsReadOnlyLetter=%valveTmpIsReadOnly:~6,1%
+if "%valveTmpIsReadOnlyLetter%"=="R" del /q "$(TargetDir)"$(TargetFileName)
+if exist ..\devtools\bin\vpc.exe ..\devtools\bin\vpc.exe -crc2 vscript.vcxproj
+if ERRORLEVEL 1 exit 1</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <AdditionalOptions>/MP /d2Zi+</AdditionalOptions>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <AdditionalIncludeDirectories>..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AssemblerListingLocation>$(IntDir)/</AssemblerListingLocation>
+      <ObjectFileName>$(IntDir)/</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)/</ProgramDataBaseFileName>
+      <GenerateXMLDocumentationFiles>false</GenerateXMLDocumentationFiles>
+      <BrowseInformation>false</BrowseInformation>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <BrowseInformationFile>$(IntDir)/</BrowseInformationFile>
+      <ErrorReporting>Prompt</ErrorReporting>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE</PreprocessorDefinitions>
+      <Culture>1033</Culture>
+    </ResourceCompile>
+    <PreLinkEvent>
+    </PreLinkEvent>
+    <Link>
+      <AdditionalOptions> /ignore:4221</AdditionalOptions>
+      <AdditionalDependencies>;shell32.lib;user32.lib;advapi32.lib;gdi32.lib;comdlg32.lib;ole32.lib</AdditionalDependencies>
+      <ShowProgress>NotSet</ShowProgress>
+      <OutputFile>$(OutDir)\vscript.dll</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <AdditionalLibraryDirectories>..\lib\common;..\lib\public</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>libc;libcd;libcmtd</IgnoreSpecificDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(IntDir)/$(TargetName).pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>false</EnableCOMDATFolding>
+      <BaseAddress> </BaseAddress>
+      <TargetMachine>MachineX86</TargetMachine>
+      <LinkErrorReporting>PromptImmediately</LinkErrorReporting>
+    </Link>
+    <Manifest>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </Manifest>
+    <Xdcmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </Xdcmake>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>$(OutDir)/vscript.bsc</OutputFile>
+    </Bscmake>
+    <PostBuildEvent>
+      <Message>Publishing to ..\..\game\bin</Message>
+      <Command>if exist ..\..\game\bin goto ValveStart
+mkdir ..\..\game\bin
+:ValveStart
+call ..\vpc_scripts\valve_p4_edit.cmd ..\..\game\bin\$(TargetFileName) ..
+copy "$(TargetDir)"$(TargetFileName) ..\..\game\bin\$(TargetFileName)
+if ERRORLEVEL 1 goto BuildEventFailed
+if exist "$(TargetDir)"$(TargetName).map copy "$(TargetDir)"$(TargetName).map ..\..\game\bin\$(TargetName).map
+call ..\vpc_scripts\valve_p4_edit.cmd ..\..\game\bin\$(TargetName).pdb ..
+copy "$(TargetDir)"$(TargetName).pdb ..\..\game\bin\$(TargetName).pdb
+if ERRORLEVEL 1 goto BuildEventFailed
+goto BuildEventOK
+:BuildEventFailed
+echo *** ERROR! PostBuildStep FAILED for $(ProjectName)! EXE or DLL is probably running. ***
+del /q "$(TargetDir)"$(TargetFileName)
+exit 1
+:BuildEventOK
+
+if "%SOURCE_LICENSEE%"=="" call ..\devtools\bin\vsign.exe -signvalve ..\..\game\bin\$(TargetFileName)
+call ..\devtools\bin\vsign.exe -signvalve ..\..\game\bin\$(TargetFileName)
+</Command>
+    </PostBuildEvent>
+    <CustomBuildStep>
+    </CustomBuildStep>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Library Include="..\lib\public\mathlib.lib" />
+    <Library Include="..\lib\public\tier0.lib" />
+    <Library Include="..\lib\public\tier1.lib" />
+    <Library Include="..\lib\public\vstdlib.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="languages\squirrel3\vsquirrel3\sqplushelpers.h" />
+    <ClInclude Include="languages\squirrel3\vsquirrel3\sqqangle.h" />
+    <ClInclude Include="languages\squirrel3\vsquirrel3\sqquaternion.h" />
+    <ClInclude Include="languages\squirrel3\vsquirrel3\sqvector.h" />
+    <ClInclude Include="languages\squirrel3\vsquirrel3\sqvector2d.h" />
+    <ClInclude Include="languages\squirrel3\vsquirrel3\sqvector4d.h" />
+    <ClInclude Include="languages\squirrel3\vsquirrel3\vsquirrel3.h" />
+    <ClInclude Include="..\public\vscript\ivscript.h" />
+    <ClInclude Include="..\public\vscript\vscript_templates.h" />
+    <ClInclude Include="languages\squirrel3\include\sqdbgserver.h" />
+    <ClInclude Include="languages\squirrel3\include\sqrdbg.h" />
+    <ClInclude Include="languages\squirrel3\include\sqstdaux.h" />
+    <ClInclude Include="languages\squirrel3\include\sqstdblob.h" />
+    <ClInclude Include="languages\squirrel3\include\sqstdio.h" />
+    <ClInclude Include="languages\squirrel3\include\sqstdmath.h" />
+    <ClInclude Include="languages\squirrel3\include\sqstdstring.h" />
+    <ClInclude Include="languages\squirrel3\include\sqstdsystem.h" />
+    <ClInclude Include="languages\squirrel3\include\squirrel.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqarray.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqclass.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqclosure.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqcompiler.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqfuncproto.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqfuncstate.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqlexer.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqobject.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqopcodes.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqpcheader.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqstate.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqstring.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqtable.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\squserdata.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\squtils.h" />
+    <ClInclude Include="languages\squirrel3\squirrel\sqvm.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\common\debug_dll_check.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\public\tier0\memoverride.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\vsquirrel3\sqqangle.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\vsquirrel3\sqquaternion.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\vsquirrel3\sqvector.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\vsquirrel3\sqvector2d.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\vsquirrel3\sqvector4d.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="vscript.cpp" />
+    <ClCompile Include="languages\squirrel3\vsquirrel3\vsquirrel3.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\vsquirrel3\vsquirrel_test.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqstdlib\sqstdaux.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqstdlib\sqstdblob.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqstdlib\sqstdmath.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqstdlib\sqstdrex.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqstdlib\sqstdstream.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqstdlib\sqstdstring.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqapi.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqbaselib.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqclass.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqcompiler.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqdbg\sqdbgserver.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqdebug.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqfuncstate.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqlexer.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqmem.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqobject.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\sqdbg\sqrdbg.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqstate.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqtable.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="languages\squirrel3\squirrel\sqvm.cpp">
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Level3</WarningLevel>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\common;..\public;..\public\tier0;..\public\tier1;.\languages\squirrel3\include;.\languages\squirrel3\sqplus;.\languages\squirrel3\include</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=vscript;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=vscript;_DLL_EXT=.dll;DLLNAME=vscript;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VSCRIPT_DLL_EXPORT;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\vscript;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Level3</WarningLevel>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="languages\squirrel3\vsquirrel3\init.nut">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename)%(Extension) to %(Filename)_nut.h</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">perl ..\devtools\bin\texttoarray.pl %(FullPath) g_Script_%(Filename)&gt; %(RootDir)%(Directory)%(Filename)_nut.h</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(RootDir)%(Directory)%(Filename)_nut.h</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename)%(Extension) to %(Filename)_nut.h</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">perl ..\devtools\bin\texttoarray.pl %(FullPath) g_Script_%(Filename)&gt; %(RootDir)%(Directory)%(Filename)_nut.h</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(RootDir)%(Directory)%(Filename)_nut.h</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="languages\squirrel3\sqdbg\serialize_state.nut">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Generate serialize_state.inl</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">perl ..\devtools\bin\texttoarray.pl .\languages\squirrel3\sqdbg\serialize_state.nut  serialize_state_nut&gt; .\languages\squirrel3\sqdbg\serialize_state.inl</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.\languages\squirrel3\sqdbg\serialize_state.inl</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Generate serialize_state.inl</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">perl ..\devtools\bin\texttoarray.pl .\languages\squirrel3\sqdbg\serialize_state.nut  serialize_state_nut&gt; .\languages\squirrel3\sqdbg\serialize_state.inl</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.\languages\squirrel3\sqdbg\serialize_state.inl</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="vscript.vpc">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Running VPC CRC Check - vscript.vpc</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">if exist $SRCDIR\devtools\bin\vpc.exe $SRCDIR\devtools\bin\vpc.exe -crc2 vscript.vcxproj
+if ERRORLEVEL 1 exit 1
+echo crc_complete &gt; E:\visual_studio\left4dead2_src\src\vscript\vscript.vpc.sentinel</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">E:\visual_studio\left4dead2_src\src\vscript\vscript.vpc.sentinel</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Running VPC CRC Check - vscript.vpc</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">if exist $SRCDIR\devtools\bin\vpc.exe $SRCDIR\devtools\bin\vpc.exe -crc2 vscript.vcxproj
+if ERRORLEVEL 1 exit 1
+echo crc_complete &gt; E:\visual_studio\left4dead2_src\src\vscript\vscript.vpc.sentinel</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">E:\visual_studio\left4dead2_src\src\vscript\vscript.vpc.sentinel</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\vpc_scripts\loadaddress.vpc" />
+    <None Include="..\vpc_scripts\source_dll_base.vpc" />
+    <None Include="..\vpc_scripts\source_dll_win32_base.vpc" />
+    <None Include="..\vpc_scripts\source_dll_win32_debug.vpc" />
+    <None Include="..\vpc_scripts\source_dll_win32_release.vpc" />
+    <None Include="..\vpc_scripts\source_video_base.vpc" />
+    <None Include="..\vpc_scripts\source_win32_base.vpc" />
+    <None Include="..\vpc_scripts\version.vpc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
