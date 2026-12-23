@@ -1761,7 +1761,10 @@ void CPhysicsEnvironment::GetActiveObjects( IPhysicsObject **pOutputObjectList )
 
 void CPhysicsEnvironment::SetAlternateGravity( const Vector &gravityVector )
 {
-	IVP_U_Point gravity( gravityVector.x * 0.0254f, gravityVector.y * 0.0254f, -gravityVector.z * 0.0254f );
+	// Gravity is a game-space vector: convert the axes as well as the units.
+	// IPION's Y axis is Source's -Z axis.
+	IVP_U_Point gravity;
+	ConvertPositionToIVP( gravityVector, gravity );
 	m_pPhysEnv->get_gravity_controller()->set_alternate_gravity( &gravity );
 }
 
@@ -1770,9 +1773,7 @@ void CPhysicsEnvironment::GetAlternateGravity( Vector *pGravityVector ) const
 	if ( pGravityVector )
 	{
 		const IVP_U_Float_Point &gravity = m_pPhysEnv->get_gravity_controller()->alternate_gravity;
-		pGravityVector->x = gravity.k[0] * 39.370079f;
-		pGravityVector->y = gravity.k[1] * 39.370079f;
-		pGravityVector->z = -gravity.k[2] * 39.370079f;
+		ConvertPositionToHL( gravity, *pGravityVector );
 	}
 }
 
