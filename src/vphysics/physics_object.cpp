@@ -1281,7 +1281,7 @@ float CPhysicsObject::GetSphereRadius() const
 
 void CPhysicsObject::SetSphereRadius( float radius )
 {
-	if ( m_collideType != COLLIDE_BALL || !m_pObject || radius < 0.0f )
+	if ( m_collideType != COLLIDE_BALL )
 		return;
 
 	// IPION stores a ball's radius as the real object's extra radius.
@@ -1291,25 +1291,33 @@ void CPhysicsObject::SetSphereRadius( float radius )
 
 void CPhysicsObject::SetUseAlternateGravity( bool bSet )
 {
-	m_bUseAlternateGravity = bSet;
+	m_pObject->get_core()->use_alternate_gravity = bSet ? IVP_TRUE : IVP_FALSE;
 }
 
 void CPhysicsObject::SetCollisionHints( uint32 collisionHints )
 {
-	m_collisionHints = collisionHints;
+	m_pObject->set_collision_hints( collisionHints );
 }
 
 uint32 CPhysicsObject::GetCollisionHints() const
 {
-	return m_collisionHints;
+	return m_pObject->get_collision_hints();
 }
 
 void CPhysicsObject::SetCollisionRulesCache( const PhysicsCollisionRulesCache_t &cache, bool bForce )
 {
-	// The TF2 snapshot has no per-object cache or server-side solid-mask solver.
-	// Keep the retail state for queries; force-rebuild is handled by the caller.
+	if ( !bForce )
+	{
+		const bool same =
+			m_collisionRulesCache.m_nModelIndex == cache.m_nModelIndex &&
+			m_collisionRulesCache.m_nPhysicsSolidMaskForEntity == cache.m_nPhysicsSolidMaskForEntity &&
+			m_collisionRulesCache.m_nCollisionGroup == cache.m_nCollisionGroup &&
+			(bool)m_collisionRulesCache.m_aiMoveTrue == (bool)cache.m_aiMoveTrue;
+		if ( same )
+			return;
+	}
 	m_collisionRulesCache = cache;
-	(void)bForce;
+	RecheckCollisionFilter();
 }
 
 const PhysicsCollisionRulesCache_t &CPhysicsObject::GetCollisionRulesCache()

@@ -221,6 +221,9 @@ bool CPhysicsSurfaceProps::AddFileToDatabase( const char *pFilename )
 
 int CPhysicsSurfaceProps::GetSurfaceIndex( const char *pPropertyName )
 {
+	if ( !pPropertyName )
+		return 0;
+
 	if ( pPropertyName[0] == '$' )
 	{
 		int index = GetReservedSurfaceIndex( pPropertyName );
@@ -238,6 +241,20 @@ int CPhysicsSurfaceProps::GetSurfaceIndex( const char *pPropertyName )
 			if ( m_props[i].m_name == id )
 				return i;
 		}
+	}
+
+	if ( m_bAutoCreate )
+	{
+		// Keep lazily created materials in the same table as parsed materials.
+		// The defaults and ordering follow the shipping GetSurfaceIndex path.
+		CSurface prop;
+		memset( &prop.data, 0, sizeof(prop.data) );
+		prop.m_pad = 0;
+		prop.m_name = m_strings.AddString( pPropertyName );
+		CopyPhysicsProperties( &prop, 0 );
+		prop.data.physics.friction = 0.8f;
+		prop.data.physics.elasticity = 0.001f;
+		return m_props.AddToTail( prop );
 	}
 
 	return -1;

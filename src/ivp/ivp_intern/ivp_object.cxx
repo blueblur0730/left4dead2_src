@@ -331,6 +331,16 @@ IVP_BOOL IVP_Real_Object::disable_simulation() {
     return IVP_TRUE;
 }
 
+// Batch entry point used by the CPhysicsEnvironment sleep helper.
+void IVP_Real_Object::disable_simulation_list(IVP_Environment *, IVP_Real_Object **objects, int count)
+{
+    for ( int i = 0; i < count; ++i )
+    {
+        if ( objects[i] )
+            objects[i]->disable_simulation();
+    }
+}
+
 // called at AT-Time
 // normally wake up at PSI-time not allowed (not allowed in simulate_sim_units loop)
 void IVP_Real_Object::revive_object_for_simulation()

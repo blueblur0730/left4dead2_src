@@ -644,7 +644,9 @@ void IVP_Standard_Gravity_Controller::do_simulation_controller(IVP_Event_Sim *es
 	{
     	    my_core->global_damp_core(es->delta_time);
 	    my_core->commit_all_async_pushes();
-	    my_core->speed.add_multiple( &this->grav_vec,es->delta_time );
+	    const IVP_U_Float_Point *gravity = my_core->use_alternate_gravity ?
+		&this->alternate_gravity : &this->grav_vec;
+    	    my_core->speed.add_multiple( gravity,es->delta_time );
 	}
     }
 }

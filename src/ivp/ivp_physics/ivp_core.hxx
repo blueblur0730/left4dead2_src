@@ -93,6 +93,8 @@ public:
     IVP_BOOL            is_in_wakeup_vec:2;
     IVP_BOOL		rot_inertias_are_equal:2;
 	IVP_BOOL		pinned:2;
+    // Retail gravity controller can use a separate acceleration for ragdolls.
+    IVP_BOOL        use_alternate_gravity:1;
     
     IVP_FLOAT		upper_limit_radius;	// the radius of the object around the mass center
     IVP_FLOAT		max_surface_deviation;	// for all P of all Surfaces S:		maximum P * S
@@ -535,5 +537,4 @@ public:
 
 
 #endif /* _IVP_CORE_INCLUDED */
-
 

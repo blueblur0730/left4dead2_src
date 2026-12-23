@@ -269,8 +269,6 @@ private:
 	float			m_buoyancyRatio;
 	float			m_dragCoefficient;
 	float			m_angDragCoefficient;
-	bool			m_bUseAlternateGravity;
-	uint32			m_collisionHints;
 	PhysicsCollisionRulesCache_t m_collisionRulesCache;
 
 	friend CPhysicsObject *CreatePhysicsObject( CPhysicsEnvironment *pEnvironment, const CPhysCollide *pCollisionModel, int materialIndex, const Vector &position, const QAngle& angles, objectparams_t *pParams, bool isStatic );

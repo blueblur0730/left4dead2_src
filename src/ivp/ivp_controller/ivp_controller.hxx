@@ -139,10 +139,13 @@ class IVP_Controller_Dependent: public IVP_Controller {
 
 class IVP_Standard_Gravity_Controller : public IVP_Controller_Independent {
 public:
-    IVP_Standard_Gravity_Controller() { ; };
+    IVP_Standard_Gravity_Controller() :
+        grav_vec(0.0f, 0.0f, 0.0f), alternate_gravity(0.0f, 0.0f, 0.0f) { ; };
     IVP_U_Float_Point grav_vec;
+    IVP_U_Float_Point alternate_gravity;
 
     void set_standard_gravity(IVP_U_Point *new_gravity);
+    void set_alternate_gravity(IVP_U_Point *new_gravity) { alternate_gravity.set(new_gravity); }
 
     void do_simulation_controller(IVP_Event_Sim *,IVP_U_Vector<IVP_Core> *core_list);
     IVP_CONTROLLER_PRIORITY get_controller_priority() { return IVP_CP_GRAVITY; };

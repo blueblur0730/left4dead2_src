@@ -114,6 +114,8 @@ public:
 	unsigned int	object_listener_exists:1;   /* is set to one if an object listener exists */
 	unsigned int	collision_listener_exists:1; /* all flags of object listeners functions */
 	unsigned int	collision_listener_listens_to_friction:1;
+	unsigned int	collision_hint_debris:1;
+	unsigned int	collision_hint_static_solid:1;
     } flags;
     IVP_Real_Object_Fast(IVP_Cluster *father, const IVP_Template_Object *templ): IVP_Real_Object_Fast_Static( father, templ){;};
 };
@@ -203,6 +205,15 @@ public:
 
     IVP_FLOAT get_extra_radius() const { return extra_radius; };	// returns an extra collision radius around the object#
 	void set_extra_radius( IVP_DOUBLE new_radius );
+	void set_collision_hints( unsigned int hints )
+	{
+	    flags.collision_hint_debris = (hints & 1) ? IVP_TRUE : IVP_FALSE;
+	    flags.collision_hint_static_solid = (hints & 2) ? IVP_TRUE : IVP_FALSE;
+	}
+	unsigned int get_collision_hints() const
+	{
+	    return (flags.collision_hint_debris ? 1u : 0u) | (flags.collision_hint_static_solid ? 2u : 0u);
+	}
 	inline IVP_Cache_Object *get_cache_object_no_lock(); // see get_cache_object, but restricted usage
 
 
@@ -291,6 +302,7 @@ public:
     
     //////// Simulation
     IVP_BOOL disable_simulation();          // Freeze object immediately disregarding the speed, return IVP_TRUE when success
+    static void disable_simulation_list(IVP_Environment *environment, IVP_Real_Object **objects, int count);
     void ensure_in_simulation(); 	// Frozen object is woken up in next PSI (fast).
     void ensure_in_simulation_now(); 	// Wakes up object immediately (slower).
 

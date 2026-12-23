@@ -172,7 +172,7 @@ private:
 	bool							m_queueDeleteObject;
 	bool							m_fixedTimestep;
 	bool							m_enableConstraintNotify;
-	Vector							m_alternateGravity;
+	IPhysics2World					*m_pPhysics2World;
 };
 
 extern IPhysicsEnvironment *CreatePhysicsEnvironment( void );

@@ -36,6 +36,7 @@
 #include "ivp_phantom.hxx"
 #include "ivp_range_manager.hxx"
 #include "ivp_clustering_visualizer.hxx"
+#include "ivp_controller.hxx"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -1113,7 +1114,7 @@ CPhysicsEnvironment::CPhysicsEnvironment( void )
 	m_inSimulation = false;
 	m_fixedTimestep = true;	// try to simulate using fixed timesteps
 	m_enableConstraintNotify = false;
-	m_alternateGravity.Zero();
+	m_pPhysics2World = NULL;
 
     // build a default environment
     IVP_Environment_Manager *env_manager;
@@ -1488,63 +1489,10 @@ IPhysicsConstraintGroup *CPhysicsEnvironment::CreateConstraintGroup( const const
 
 void CPhysicsEnvironment::Simulate( float deltaTime )
 {
-	LOCAL_THREAD_LOCK();
-
-	if ( !m_pPhysEnv )
-		return;
-
-	ClearDeadObjects();
-#if DEBUG_CHECK_CONTATCTS_AUTO
-	m_pSleepEvents->DebugCheckContacts( m_pPhysEnv );
-#endif
-
-	// save this to catch objects deleted without being simulated
-	m_lastObjectThisTick = m_objects.Count()-1;
-
-	// stop updating objects that went to sleep during the previous frame.
-	m_pSleepEvents->UpdateSleepObjects();
-
-	// Trap interrupts and clock changes
-	// don't simulate less than .1 ms
-	if ( deltaTime <= 1.0 && deltaTime > 0.0001 )
-	{
-		if ( deltaTime > 0.1 )
-		{
-			deltaTime = 0.1f;
-		}
-
-		m_pCollisionSolver->EventPSI( this );
-		m_pCollisionListener->EventPSI( this );
-
-		m_inSimulation = true;
-		BEGIN_IVP_ALLOCATION();
-		if ( !m_fixedTimestep || deltaTime != m_pPhysEnv->get_delta_PSI_time() )
-		{
-			m_fixedTimestep = false;
-			m_pPhysEnv->simulate_dtime( deltaTime );
-		}
-		else
-		{
-			m_pPhysEnv->simulate_time_step();
-		}
-		END_IVP_ALLOCATION();
-		m_inSimulation = false;
-	}
-
-	// If the queue is disabled, it's only used during simulation.
-	// Flush it as soon as possible (which is now)
-	if ( !m_queueDeleteObject )
-	{
-		ClearDeadObjects();
-	}
-
-	if ( m_pCollisionListener->GetHandler() )
-	{
-		m_pSleepEvents->ProcessActiveObjects( m_pPhysEnv, m_pCollisionListener->GetHandler() );
-	}
-	//visualize_collisions();
-	VirtualMeshPSI();
-	GetNextFrameTime();
+	// The retail synchronous entry point is only an adapter around the
+	// asynchronous pair.  Keep one implementation for both calling styles.
+	SimulateAsyncBegin( deltaTime );
+	SimulateAsyncEnd();
 }
 
 void CPhysicsEnvironment::ResetSimulationClock()
@@ -1813,47 +1761,121 @@ void CPhysicsEnvironment::GetActiveObjects( IPhysicsObject **pOutputObjectList )
 
 void CPhysicsEnvironment::SetAlternateGravity( const Vector &gravityVector )
 {
-	m_alternateGravity = gravityVector;
+	IVP_U_Point gravity( gravityVector.x * 0.0254f, gravityVector.y * 0.0254f, -gravityVector.z * 0.0254f );
+	m_pPhysEnv->get_gravity_controller()->set_alternate_gravity( &gravity );
 }
 
 void CPhysicsEnvironment::GetAlternateGravity( Vector *pGravityVector ) const
 {
 	if ( pGravityVector )
-		*pGravityVector = m_alternateGravity;
+	{
+		const IVP_U_Float_Point &gravity = m_pPhysEnv->get_gravity_controller()->alternate_gravity;
+		pGravityVector->x = gravity.k[0] * 39.370079f;
+		pGravityVector->y = gravity.k[1] * 39.370079f;
+		pGravityVector->z = -gravity.k[2] * 39.370079f;
+	}
 }
 
 float CPhysicsEnvironment::GetDeltaFrameTime( int maxTicks ) const
 {
-	if ( maxTicks <= 0 || !m_pPhysEnv )
-		return 0.0f;
-	return m_pPhysEnv->get_delta_PSI_time() * maxTicks;
+	const double remaining = m_pPhysEnv->get_next_PSI_time().get_time() - m_pPhysEnv->get_current_time().get_time();
+	return (float)maxTicks * (float)m_pPhysEnv->get_delta_PSI_time() + (float)remaining;
 }
 
 void CPhysicsEnvironment::ForceObjectsToSleep( IPhysicsObject **pList, int listCount )
 {
-	if ( !pList )
-		return;
-	for ( int i = 0; i < listCount; i++ )
+	IVP_Real_Object *objects[1024];
+	while ( listCount > 0 )
 	{
-		if ( pList[i] )
-			pList[i]->Sleep();
+		const int count = ( listCount > 1024 ) ? 1024 : listCount;
+		int pending = 0;
+		for ( int i = 0; i < count; ++i )
+		{
+			if ( pList[i] )
+				objects[pending++] = static_cast<CPhysicsObject *>(pList[i])->GetObject();
+		}
+		if ( pending )
+			IVP_Real_Object::disable_simulation_list( m_pPhysEnv, objects, pending );
+		pList += count;
+		listCount -= count;
 	}
 }
 
 void CPhysicsEnvironment::Connect( IPhysics2World *pWorld )
 {
-	// IPION has no Physics2 backend. Legacy clients can still use the wrapper.
-	(void)pWorld;
+	m_pPhysics2World = pWorld;
 }
 
 void CPhysicsEnvironment::SimulateAsyncBegin( float deltaTime )
 {
-	// Retail brackets one step with Begin/End. IPION steps synchronously here.
-	Simulate( deltaTime );
+	LOCAL_THREAD_LOCK();
+
+	if ( !m_pPhysEnv )
+		return;
+
+	ClearDeadObjects();
+#if DEBUG_CHECK_CONTATCTS_AUTO
+	m_pSleepEvents->DebugCheckContacts( m_pPhysEnv );
+#endif
+
+	// Save this to catch objects deleted without being simulated.
+	m_lastObjectThisTick = m_objects.Count()-1;
+
+	// Retire objects that went to sleep during the previous frame before
+	// advancing the environment.
+	m_pSleepEvents->UpdateSleepObjects();
+
+	// Match the retail guard order, including the early VirtualMeshPSI path
+	// for invalid or oversized ticks.
+	if ( !( (double)deltaTime <= 1.0 ) )
+	{
+		VirtualMeshPSI();
+		return;
+	}
+	if ( !( (double)deltaTime > 0.0001 ) )
+	{
+		VirtualMeshPSI();
+		return;
+	}
+	if ( (double)deltaTime > 0.1 )
+		deltaTime = 0.1f;
+
+	m_pCollisionSolver->EventPSI( this );
+	m_pCollisionListener->EventPSI( this );
+
+	m_inSimulation = true;
+	BEGIN_IVP_ALLOCATION();
+	if ( !m_fixedTimestep || deltaTime != m_pPhysEnv->get_delta_PSI_time() )
+	{
+		m_fixedTimestep = false;
+		m_pPhysEnv->simulate_dtime( deltaTime );
+	}
+	else
+	{
+		// 1.99 is the retail sub-PSI position and the IPION default.
+		m_pPhysEnv->simulate_time_step( 1.99f );
+	}
+	END_IVP_ALLOCATION();
+	m_inSimulation = false;
 }
 
 void CPhysicsEnvironment::SimulateAsyncEnd()
 {
+	LOCAL_THREAD_LOCK();
+
+	if ( !m_pPhysEnv )
+		return;
+
+	// When deletion is not deferred, objects queued during the step are
+	// finalized before collision/contact energy is reported.
+	if ( !m_queueDeleteObject )
+		ClearDeadObjects();
+
+	if ( m_pCollisionListener->GetHandler() )
+		m_pSleepEvents->ProcessActiveObjects( m_pPhysEnv, m_pCollisionListener->GetHandler() );
+
+	VirtualMeshPSI();
+	GetNextFrameTime();
 }
 
 void CPhysicsEnvironment::SetAirDensity( float density )
