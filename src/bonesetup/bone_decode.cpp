@@ -650,24 +650,62 @@ static void CalcZeroframeData( const CStudioHdr *pStudioHdr, const studiohdr_t *
 inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, byte *&pConstantData, int framelength, Quaternion &q, Vector &pos, bool bIsDelta = false, const mstudiolinearbone_t *pLinearBones = NULL, int bone = 0 )
 {
 	BONE_PROFILE_FUNC();
-#ifdef _X360
-	if (flags & STUDIO_FRAME_ANIMROT)
+#ifdef _GAMECONSOLE
+	if (flags & STUDIO_FRAME_ANIM_ROT)
 	{
 		fltx4 q1 = UnpackQuaternion48SIMD( (Quaternion48 *)(pFrameData) );
 		fltx4 q2 = UnpackQuaternion48SIMD( (Quaternion48 *)(pFrameData + framelength) );
 		
 		fltx4 qBlend = QuaternionBlendSIMD( q1, q2, s );
-		XMStoreVector4A( &q, qBlend );
-		
+		StoreAlignedSIMD( (QuaternionAligned*)&q, qBlend );
 		pFrameData += sizeof( Quaternion48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWROT)
+	else if (flags & STUDIO_FRAME_ANIM_ROT2)
+	{
+		if ( false ) // slow/naive
+		{
+			Quaternion q1;
+			Quaternion q2;
+			q1 = *((Quaternion48S *)(pFrameData));
+			q2 = *((Quaternion48S *)(pFrameData + framelength));
+			QuaternionBlend( q1, q2, s, q );
+			Assert( q.IsValid() );
+			pFrameData += sizeof( Quaternion48S );
+		}
+		else // simd
+		{
+			fltx4 q1;
+			fltx4 q2;
+			q1 = *((Quaternion48S *)(pFrameData));
+			q2 = *((Quaternion48S *)(pFrameData + framelength));
+			StoreUnalignedSIMD( q.Base(), QuaternionBlendSIMD( q1, q2, s ) );
+			Assert( q.IsValid() );
+			pFrameData += sizeof( Quaternion48S );
+		}
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT)
 	{
 		fltx4 flt = UnpackQuaternion48SIMD( (Quaternion48 *)(pConstantData) );
 		
-		XMStoreVector4A( &q, flt );
+		StoreAlignedSIMD( (QuaternionAligned*)&q, flt );
 		
 		pConstantData += sizeof( Quaternion48 );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT2)
+	{
+		if ( false )  // slow/naive
+		{
+			q = *((Quaternion48S *)(pConstantData));
+			Assert( q.IsValid() );
+			pConstantData += sizeof( Quaternion48S );
+		}
+		else
+		{
+			// q = *((Quaternion48S *)(pConstantData));
+			StoreUnalignedSIMD(  q.Base(), (fltx4) *((Quaternion48S *)(pConstantData)) );
+			Assert( q.IsValid() );
+			pConstantData += sizeof( Quaternion48S );
+		}
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -681,7 +719,7 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 			q = pLinearBones->quat( bone );
 		}
 	}
-	if (flags & STUDIO_FRAME_ANIMPOS)
+	if (flags & STUDIO_FRAME_ANIM_POS)
 	{
 		fltx4 p1 = UnpackVector48SIMD( (Vector48 *)(pFrameData) );
 		fltx4 p2 = UnpackVector48SIMD( (Vector48 *)(pFrameData + framelength) );
@@ -690,19 +728,19 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 
 		p2 = MulSIMD( p2, f2 );
 		p1 = MaddSIMD( p1, f1, p2 );
-		XMStoreVector3( &pos, p1 );
+		StoreUnaligned3SIMD( pos.Base(), p1 );
 
 		pFrameData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWPOS)
+	else if (flags & STUDIO_FRAME_CONST_POS)
 	{
 		fltx4 flt = UnpackVector48SIMD( (Vector48 *)(pConstantData) );
 		
-		XMStoreVector3( &pos, flt );
+		StoreUnaligned3SIMD( pos.Base(), flt );
 		
 		pConstantData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_FULLANIMPOS)
+	else if (flags & STUDIO_FRAME_ANIM_POS2)
 	{
 		fltx4 p1 = LoadUnaligned3SIMD( (float *)(pFrameData) );
 		fltx4 p2 = LoadUnaligned3SIMD( (float *)(pFrameData + framelength) );
@@ -711,9 +749,17 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 
 		p2 = MulSIMD( p2, f2 );
 		p1 = MaddSIMD( p1, f1, p2 );
-		XMStoreVector3( &pos, p1 );
+		StoreUnaligned3SIMD( pos.Base(), p1 );
 
 		pFrameData += sizeof( Vector );
+	}
+	else if (flags & STUDIO_FRAME_CONST_POS2)
+	{
+		fltx4 flt = LoadUnaligned3SIMD( (float *)(pConstantData) );
+
+		StoreUnaligned3SIMD( pos.Base(), flt );
+
+		pConstantData += sizeof( Vector );
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -730,9 +776,11 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 
 #else
 	Quaternion q1, q2;
-	Vector p1, p2;
+	// Making these aligned.  Could be VectorAligned instead, but I don't want to change the behavior of this code.
+	ALIGN16 Vector p1;
+	ALIGN16 Vector p2;
 
-	if (flags & STUDIO_FRAME_ANIMROT)
+	if (flags & STUDIO_FRAME_ANIM_ROT)
 	{
 		q1 = *((Quaternion48 *)(pFrameData));
 		q2 = *((Quaternion48 *)(pFrameData + framelength));
@@ -740,11 +788,25 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 		Assert( q.IsValid() );
 		pFrameData += sizeof( Quaternion48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWROT)
+	else if (flags & STUDIO_FRAME_ANIM_ROT2)
+	{
+		q1 = *((Quaternion48S *)(pFrameData));
+		q2 = *((Quaternion48S *)(pFrameData + framelength));
+		QuaternionBlend( q1, q2, s, q );
+		Assert( q.IsValid() );
+		pFrameData += sizeof( Quaternion48S );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT)
 	{
 		q = *((Quaternion48 *)(pConstantData));
 		Assert( q.IsValid() );
 		pConstantData += sizeof( Quaternion48 );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT2)
+	{
+		q = *((Quaternion48S *)(pConstantData));
+		Assert( q.IsValid() );
+		pConstantData += sizeof( Quaternion48S );
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -758,7 +820,7 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 			q = pLinearBones->quat( bone );
 		}
 	}
-	if (flags & STUDIO_FRAME_ANIMPOS)
+	if (flags & STUDIO_FRAME_ANIM_POS)
 	{
 		p1 = *((Vector48 *)(pFrameData));
 		p2 = *((Vector48 *)(pFrameData + framelength));
@@ -766,19 +828,27 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 		Assert( pos.IsValid() );
 		pFrameData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWPOS)
+	else if (flags & STUDIO_FRAME_CONST_POS)
 	{
 		pos = *((Vector48 *)(pConstantData));
 		Assert( pos.IsValid() );
 		pConstantData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_FULLANIMPOS)
+	else if (flags & STUDIO_FRAME_ANIM_POS2)
 	{
-		p1 = *((Vector *)(pFrameData));
-		p2 = *((Vector *)(pFrameData + framelength));
+		// pFrameData has no alignment guarantees, so using V_memcpy.
+		V_memcpy( &p1, pFrameData, sizeof( p1 ) );
+		V_memcpy( &p2, pFrameData + framelength, sizeof( p2 ) );
 		pos = p1 * (1.0 - s) + p2 * s;
 		Assert( pos.IsValid() );
 		pFrameData += sizeof( Vector );
+	}
+	else if (flags & STUDIO_FRAME_CONST_POS2)
+	{
+		// pFrameData has no alignment guarantees, so using V_memcpy.
+		V_memcpy( &pos, pConstantData, sizeof( pos ) );
+		Assert( pos.IsValid() );
+		pConstantData += sizeof( Vector );
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -803,22 +873,58 @@ inline byte *ExtractTwoFrames( byte flags, float s, byte *RESTRICT pFrameData, b
 inline byte *ExtractSingleFrame( byte flags, byte *pFrameData, byte *&pConstantData, Quaternion &q, Vector &pos, bool bIsDelta = false, const mstudiolinearbone_t *pLinearBones = NULL, int bone = 0 )
 {
 	BONE_PROFILE_FUNC();
-#ifdef _X360
-	if (flags & STUDIO_FRAME_ANIMROT)
+#ifdef _GAMECONSOLE
+	if (flags & STUDIO_FRAME_ANIM_ROT)
 	{
 		fltx4 flt = UnpackQuaternion48SIMD( (Quaternion48 *)(pFrameData) );
 		
-		XMStoreVector4A( &q, flt );
+		StoreAlignedSIMD( (QuaternionAligned*)&q, flt );
+		// FIXME: If this path needs to work on PS3, this might be the right line to replace the 360-specific code above.
+//		StoreAlignedSIMD( ( QuaternionAligned * )&q, flt );
 		
 		pFrameData += sizeof( Quaternion48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWROT)
+	else if (flags & STUDIO_FRAME_ANIM_ROT2)
+	{
+		if ( false )  // slow/naive
+		{
+			q = *((Quaternion48S *)(pFrameData));
+			Assert( q.IsValid() );
+			pFrameData += sizeof( Quaternion48S );
+		}
+		else
+		{
+			StoreUnalignedSIMD(  q.Base(), (fltx4) *((Quaternion48S *)(pFrameData)) );
+			Assert( q.IsValid() );
+		Assert( QuaternionsAreEqual( q, (Quaternion) *((Quaternion48S *)(pFrameData)), 0.001f ) );
+			pFrameData += sizeof( Quaternion48S );
+		}
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT)
 	{
 		fltx4 flt = UnpackQuaternion48SIMD( (Quaternion48 *)(pConstantData) );
 		
-		XMStoreVector4A( &q, flt );
+		StoreAlignedSIMD( (QuaternionAligned*)&q, flt );
+		// FIXME: If this path needs to work on PS3, this might be the right line to replace the 360-specific code above.
+//		StoreAlignedSIMD( ( QuaternionAligned * )&q, flt );
 		
 		pConstantData += sizeof( Quaternion48 );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT2)
+	{
+		if ( false )  // slow/naive
+		{
+			q = *((Quaternion48S *)(pConstantData));
+			Assert( q.IsValid() );
+			pConstantData += sizeof( Quaternion48S );
+		}
+		else
+		{
+			StoreUnalignedSIMD(  q.Base(), (fltx4) *((Quaternion48S *)(pConstantData)) );
+			Assert( q.IsValid() );
+		Assert( QuaternionsAreEqual( q, (Quaternion) *((Quaternion48S *)(pConstantData)), 0.001f ) );
+			pConstantData += sizeof( Quaternion48S );
+		}
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -832,28 +938,35 @@ inline byte *ExtractSingleFrame( byte flags, byte *pFrameData, byte *&pConstantD
 			q = pLinearBones->quat( bone );
 		}
 	}
-	if (flags & STUDIO_FRAME_ANIMPOS)
+	if (flags & STUDIO_FRAME_ANIM_POS)
 	{
 		fltx4 flt = UnpackVector48SIMD( (Vector48 *)(pFrameData) );
 		
-		XMStoreVector3( &pos, flt );
+		StoreUnaligned3SIMD( pos.Base(), flt );
 		
 		pFrameData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWPOS)
+	else if (flags & STUDIO_FRAME_CONST_POS)
 	{
 		fltx4 flt = UnpackVector48SIMD( (Vector48 *)(pConstantData) );
 		
-		XMStoreVector3( &pos, flt );
+		StoreUnaligned3SIMD( pos.Base(), flt );
 		
 		pConstantData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_FULLANIMPOS)
+	else if (flags & STUDIO_FRAME_ANIM_POS2)
 	{
 		fltx4 flt = LoadUnaligned3SIMD( (float *)(pFrameData) );
-		XMStoreVector3( &pos, flt );
+		StoreUnaligned3SIMD( pos.Base(), flt );
 
 		pFrameData += sizeof( Vector );
+	}
+	else if (flags & STUDIO_FRAME_CONST_POS2)
+	{
+		fltx4 flt = LoadUnaligned3SIMD( (float *)(pConstantData) );
+		StoreUnaligned3SIMD( pos.Base(), flt );
+
+		pConstantData += sizeof( Vector );
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -868,17 +981,29 @@ inline byte *ExtractSingleFrame( byte flags, byte *pFrameData, byte *&pConstantD
 		}
 	}
 #else
-	if (flags & STUDIO_FRAME_ANIMROT)
+	if (flags & STUDIO_FRAME_ANIM_ROT)
 	{
 		q = *((Quaternion48 *)(pFrameData));
 		Assert( q.IsValid() );
 		pFrameData += sizeof( Quaternion48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWROT)
+	else if (flags & STUDIO_FRAME_ANIM_ROT2)
+	{
+		q = *((Quaternion48S *)(pFrameData));
+		Assert( q.IsValid() );
+		pFrameData += sizeof( Quaternion48S );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT)
 	{
 		q = *((Quaternion48 *)(pConstantData));
 		Assert( q.IsValid() );
 		pConstantData += sizeof( Quaternion48 );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT2)
+	{
+		q = *((Quaternion48S *)(pConstantData));
+		Assert( q.IsValid() );
+		pConstantData += sizeof( Quaternion48S );
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -892,23 +1017,31 @@ inline byte *ExtractSingleFrame( byte flags, byte *pFrameData, byte *&pConstantD
 			q = pLinearBones->quat( bone );
 		}
 	}
-	if (flags & STUDIO_FRAME_ANIMPOS)
+	if (flags & STUDIO_FRAME_ANIM_POS)
 	{
 		pos = *((Vector48 *)(pFrameData));
 		Assert( pos.IsValid() );
 		pFrameData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWPOS)
+	else if (flags & STUDIO_FRAME_CONST_POS)
 	{
 		pos = *((Vector48 *)(pConstantData));
 		Assert( pos.IsValid() );
 		pConstantData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_FULLANIMPOS)
+	else if (flags & STUDIO_FRAME_ANIM_POS2)
 	{
-		pos = *((Vector *)(pFrameData));
+		// pFrameData has no guarantee on alignment, so using V_memcpy.
+		V_memcpy( &pos, pFrameData, sizeof( Vector ) );
 		Assert( pos.IsValid() );
 		pFrameData += sizeof( Vector );
+	}
+	else if (flags & STUDIO_FRAME_CONST_POS2)
+	{
+		// pFrameData has no guarantee on alignment, so using V_memcpy.
+		V_memcpy( &pos, pConstantData, sizeof( Vector ) );
+		Assert( pos.IsValid() );
+		pConstantData += sizeof( Vector );
 	}
 	// the non-virtual version needs initializers for no-animation
 	else if (pLinearBones)
@@ -936,25 +1069,37 @@ inline byte *ExtractSingleFrame( byte flags, byte *pFrameData, byte *&pConstantD
 inline byte *SkipBoneFrame( byte flags, byte * RESTRICT pFrameData, byte *&pConstantData )
 {
 	BONE_PROFILE_FUNC();
-	if (flags & STUDIO_FRAME_ANIMROT)
+	if (flags & STUDIO_FRAME_ANIM_ROT)
 	{
 		pFrameData += sizeof( Quaternion48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWROT)
+	else if (flags & STUDIO_FRAME_ANIM_ROT2)
+	{
+		pFrameData += sizeof( Quaternion48S );
+	}
+	else if (flags & STUDIO_FRAME_CONST_ROT)
 	{
 		pConstantData += sizeof( Quaternion48 );
 	}
-	if (flags & STUDIO_FRAME_ANIMPOS)
+	else if (flags & STUDIO_FRAME_CONST_ROT2)
+	{
+		pConstantData += sizeof( Quaternion48S );
+	}
+	if (flags & STUDIO_FRAME_ANIM_POS)
 	{
 		pFrameData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_RAWPOS)
+	else if (flags & STUDIO_FRAME_CONST_POS)
 	{
 		pConstantData += sizeof( Vector48 );
 	}
-	else if (flags & STUDIO_FRAME_FULLANIMPOS)
+	else if (flags & STUDIO_FRAME_ANIM_POS2)
 	{
 		pFrameData += sizeof( Vector );
+	}
+	else if (flags & STUDIO_FRAME_CONST_POS2)
+	{
+		pConstantData += sizeof( Vector );
 	}
 	return pFrameData;
 }

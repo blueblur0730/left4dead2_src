@@ -601,6 +601,14 @@ struct mstudio_rle_anim_t
 #define STUDIO_FRAME_ANIMPOS	0x04 // Vector48 in framedata
 #define STUDIO_FRAME_ANIMROT	0x08 // Quaternion48 in framedata
 #define STUDIO_FRAME_FULLANIMPOS	0x10 // Vector in framedata
+#define STUDIO_FRAME_CONST_POS		0x01 // Vector48 in constants
+#define STUDIO_FRAME_CONST_ROT		0x02 // Quaternion48 in constants
+#define STUDIO_FRAME_ANIM_POS		0x04 // Vector48 in framedata
+#define STUDIO_FRAME_ANIM_ROT		0x08 // Quaternion48 in framedata
+#define STUDIO_FRAME_ANIM_POS2		0x10 // Vector in framedata
+#define STUDIO_FRAME_CONST_POS2		0x20 // Vector in constants
+#define STUDIO_FRAME_CONST_ROT2		0x40 // Quaternion48S in constants
+#define STUDIO_FRAME_ANIM_ROT2		0x80 // Quaternion48S in framedata
 
 
 struct mstudio_frame_anim_t

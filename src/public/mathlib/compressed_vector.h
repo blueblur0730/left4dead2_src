@@ -237,6 +237,58 @@ inline Quaternion48& Quaternion48::operator=(const Quaternion &vOther)
 }
 
 //=========================================================
+// Quaternion48S: 6-byte quaternion used by STUDIO_FRAME_*ROT2
+//=========================================================
+class Quaternion48S
+{
+public:
+	Quaternion48S(void) {}
+	Quaternion48S(vec_t X, vec_t Y, vec_t Z);
+	Quaternion48S& operator=(const Quaternion &vOther);
+	operator Quaternion () const;
+	unsigned short a:15;
+	unsigned short offsetH:1;
+	unsigned short b:15;
+	unsigned short offsetL:1;
+	unsigned short c:15;
+	unsigned short dneg:1;
+};
+#define SCALE48S 23168.0f
+#define SHIFT48S 16384
+inline Quaternion48S::operator Quaternion () const
+{
+	Quaternion tmp;
+	float *ptmp = &tmp.x;
+	int ia = offsetL + offsetH * 2;
+	int ib = ( ia + 1 ) % 4;
+	int ic = ( ia + 2 ) % 4;
+	int id = ( ia + 3 ) % 4;
+	ptmp[ia] = ( (int)a - SHIFT48S ) * ( 1.0f / SCALE48S );
+	ptmp[ib] = ( (int)b - SHIFT48S ) * ( 1.0f / SCALE48S );
+	ptmp[ic] = ( (int)c - SHIFT48S ) * ( 1.0f / SCALE48S );
+	ptmp[id] = sqrt( 1.0f - ptmp[ia] * ptmp[ia] - ptmp[ib] * ptmp[ib] - ptmp[ic] * ptmp[ic] );
+	if (dneg)
+		ptmp[id] = -ptmp[id];
+	return tmp;
+}
+inline Quaternion48S& Quaternion48S::operator=(const Quaternion &vOther)
+{
+	const float *ptmp = &vOther.x;
+	int i = 0;
+	if ( fabs( ptmp[i] ) < fabs( ptmp[1] ) ) i = 1;
+	if ( fabs( ptmp[i] ) < fabs( ptmp[2] ) ) i = 2;
+	if ( fabs( ptmp[i] ) < fabs( ptmp[3] ) ) i = 3;
+	int offset = ( i + 1 ) % 4;
+	offsetL = offset & 1;
+	offsetH = offset > 1;
+	a = clamp( (int)(ptmp[ offset ] * SCALE48S) + SHIFT48S, 0, (int)(SCALE48S * 2) );
+	b = clamp( (int)(ptmp[ ( offset + 1 ) % 4 ] * SCALE48S) + SHIFT48S, 0, (int)(SCALE48S * 2) );
+	c = clamp( (int)(ptmp[ ( offset + 2 ) % 4 ] * SCALE48S) + SHIFT48S, 0, (int)(SCALE48S * 2) );
+	dneg = ( ptmp[ ( offset + 3 ) % 4 ] < 0.0f );
+	return *this;
+}
+
+//=========================================================
 // 32 bit Quaternion
 //=========================================================
 
