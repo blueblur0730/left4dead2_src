@@ -15,7 +15,7 @@ Windows build configuration and compatibility fixes for the Left 4 Dead 2 source
 ## Build
 
 ```bat
-git clone https://github.com/dreadcraftteam/left4dead2_src.git
+git clone https://github.com/blueblur0730/left4dead2_src.git
 cd left4dead2_src
 build.cmd
 ```
