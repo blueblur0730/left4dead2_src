@@ -1,14 +1,18 @@
 # Left 4 Dead 2
 
-## 编译需求
+**English** | [简体中文](README.zh-CN.md)
 
-- 64 位 Windows，Visual Studio 2022，安装“使用 C++ 的桌面开发”工作负载。
-- MSVC v142（14.29）x86/x64 生成工具和 Windows 10 SDK。
-- 安装 VS2022 的 **C++ ATL for latest v143 build tools (x86 & x64)**；`shaderapidx9` 需要 ATL，C++ 编译器仍使用 v142。
-- Git、Git LFS 和 Perl。Git for Windows 自带的 Perl 会被自动使用，否则需将 `perl.exe` 加入 `PATH`。
-- 首次编译需要网络，以下载 `src/lib` 子模块及 LFS 静态库。
+Windows build configuration and compatibility fixes for the Left 4 Dead 2 source tree.
 
-## 编译步骤
+## Requirements
+
+- 64-bit Windows with Visual Studio 2022 and the **Desktop development with C++** workload.
+- **MSVC v142 (14.29) x86/x64 build tools** and a Windows 10 SDK.
+- **C++ ATL for latest v143 build tools (x86 & x64)**. `shaderapidx9` uses ATL headers and `atls.lib`; the compiler remains v142.
+- Git, Git LFS, and Perl. The script uses Perl from `PATH`, or falls back to the copy bundled with Git for Windows.
+- Network access on the first build to initialize the `src/lib` submodule and download the required LFS archives.
+
+## Build
 
 ```bat
 git clone https://github.com/dreadcraftteam/left4dead2_src.git
@@ -16,12 +20,37 @@ cd left4dead2_src
 build.cmd
 ```
 
-脚本会自动初始化子模块、拉取依赖库，并对 `Left4Dead2.sln` 执行 `Release | Win32` 全量重建，成功后按游戏的 `bin`、`left4dead2\bin` 目录结构将全部 DLL 放入根目录 `build\`。
+The script:
 
-也可直接使用 PowerShell：
+1. Initializes `src/lib` and materializes the required static libraries with Git LFS.
+2. Installs the v142-compatible `libprotobuf.lib`, `jpeglib.lib`, and `bzip2.lib` from `build-support\win32-v142`.
+3. Rebuilds all 39 projects in `Left4Dead2.sln` as **Release | Win32** with the v142 toolset.
+4. Verifies every build output and stages the 25 compiled DLLs under `build\`.
+
+PowerShell can also be used directly:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-限制并行任务数可添加 `-Jobs N`，例如 `build.cmd -Jobs 8`。
+Limit the number of parallel build tasks with `-Jobs N`, for example `build.cmd -Jobs 8`.
+
+## Output
+
+```text
+build\
+  bin\                    engine and shared runtime DLLs
+  left4dead2\bin\         client.dll, server.dll, and related DLLs
+```
+
+The staging tree contains DLLs only. The rebuilt launcher is at `src\launcher_main\Release\left4dead2.exe`. Copy the DLLs over the matching locations in a Left 4 Dead 2 installation to test them.
+
+## Dependencies
+
+The build uses the Win32 Release archives under `src/lib`, plus the DirectX 9 libraries already in `src\DX9SDK\lib`. An unrelated collection of multi-platform `.lib` files is not a drop-in replacement for this tree.
+
+- **Built from this source tree:** `tier1`, `tier2`, `tier3`, `mathlib`, `bitmap`, `bonesetup`, `choreoobjects`, `dmxloader`, `particles`, `raytrace`, `responselib`, `matsys_controls`, and `vgui_controls`. The `tier0` and `vstdlib` DLL projects also generate their import libraries.
+- **Valve libraries supplied precompiled:** `appframework.lib`, `socketlib.lib`, `vtf.lib`, `particles_server.lib`, `shaderlib.lib`, `vgui_surfacelib.lib`, `videocfg.lib`, `vpklib.lib`, and `npsclient.lib`.
+- **Third-party and SDK libraries:** Protobuf, libjpeg, bzip2, Crypto++, Steam API, Miles Sound System, NVIDIA and ATI texture compression, `fileextd`, DirectX 9 (`d3d9`, `d3dx9`, `dsound`, `dxguid`), Speex, and the DESKey archives in `src\tier0\DESKey`.
+
+`build.ps1` pulls only the libraries needed by these projects. The three compatibility builds replace the corresponding files in the working copy of `src/lib`; see [build-support/README.md](build-support/README.md) for their sources, hashes, and limitations. The telemetry library is a local link stub, not a functional telemetry implementation. Windows SDK, MSVC, and ATL libraries are supplied by the installed toolsets.
