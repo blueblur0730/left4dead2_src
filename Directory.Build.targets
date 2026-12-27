@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Decode C/C++ sources explicitly as UTF-8 instead of the build machine's
+    ANSI code page. This does not change the execution character set.
+    Keep imported after all project files so it also augments per-configuration
+    and per-file compiler options.
+  -->
+  <!--
+    Update the evaluated items as well as the template: several legacy
+    projects overwrite AdditionalOptions on individual source files. Updating
+    only ItemDefinitionGroup drops the switch for those files and makes their
+    /Yu or /Yc precompiled-header settings disagree with the PCH producer.
+  -->
+  <ItemGroup>
+    <ClCompile Update="@(ClCompile)">
+      <AdditionalOptions>%(ClCompile.AdditionalOptions) /source-charset:utf-8</AdditionalOptions>
+    </ClCompile>
+  </ItemGroup>
+</Project>
