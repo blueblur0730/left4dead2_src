@@ -69,6 +69,14 @@
 !/src/vguimatsurface/vguimatsurface.vcxproj
 !/src/vscript/vscript.vcxproj
 !/src/vstdlib/vstdlib.vcxproj
+!/src/appframework/appframework.vcxproj
+!/src/materialsystem/shaderlib/shaderlib.vcxproj
+!/src/particles_server/particles_server.vcxproj
+!/src/socketlib/socketlib.vcxproj
+!/src/vgui2/vgui_surfacelib/vgui_surfacelib.vcxproj
+!/src/videocfg/videocfg.vcxproj
+!/src/vpklib/vpklib.vcxproj
+!/src/vtf/vtf.vcxproj
 
 # Visual Studio project companion files
 *.vcxproj.filters
