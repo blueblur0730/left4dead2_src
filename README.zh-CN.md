@@ -27,7 +27,7 @@ build.cmd
 1. 初始化 `src/lib`，并用 Git LFS 拉取所需的静态库实体。
 2. 从 `build-support\win32-v142` 安装兼容 v142 的 `libprotobuf.lib`、`jpeglib.lib` 和 `bzip2.lib`。
 3. 默认使用 v142 工具集，以 **Release | Win32** 全量重建 `Left4Dead2.sln` 中的 47 个工程。
-4. 校验全部编译产物，并将编译好的 DLL 和重新编译的 `left4dead2.exe` 按目录结构放入根目录 `build\`。
+4. 校验全部编译产物，并将编译好的 DLL 和重新编译的 `left4dead2.exe` 按游戏目录结构放入 `build\release\`。
 
 也可以直接调用 PowerShell：
 
@@ -43,10 +43,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Configuration D
 
 ```text
 build\
-  left4dead2.exe          重新编译的启动器（Release）
-  bin\                    engine 和共享运行时 DLL
-  left4dead2\bin\         client.dll、server.dll 及相关 DLL
-  debug\                  Debug 配置对应的同样目录结构，包括 debug\left4dead2.exe
+  release\                Release 目录结构（默认）
+    left4dead2.exe        重新编译的启动器
+    bin\                  engine 和共享运行时 DLL
+    left4dead2\bin\       client.dll、server.dll 及相关 DLL
+  debug\                  Debug 目录结构
+    left4dead2.exe        重新编译的 Debug 启动器
+    bin\                  Debug 版 engine 和共享运行时 DLL
+    left4dead2\bin\       Debug 版 client.dll、server.dll 及相关 DLL
 ```
 
 暂存目录只包含编译好的 DLL 和启动器。测试时，将它们覆盖到 Left 4 Dead 2 安装目录的对应位置。原始编译输出仍位于各工程目录（`src\launcher_main\Release\left4dead2.exe` 与 `src\launcher_main\Debug\left4dead2.exe`）。

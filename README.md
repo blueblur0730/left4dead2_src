@@ -27,7 +27,7 @@ The script:
 1. Initializes `src/lib` and materializes the required static libraries with Git LFS.
 2. Installs the v142-compatible `libprotobuf.lib`, `jpeglib.lib`, and `bzip2.lib` from `build-support\win32-v142`.
 3. Rebuilds all 47 projects in `Left4Dead2.sln` as **Release | Win32** with the v142 toolset by default.
-4. Verifies every build output and stages the compiled DLLs and rebuilt `left4dead2.exe` under `build\`.
+4. Verifies every build output and stages the compiled DLLs and rebuilt `left4dead2.exe` under `build\release\`.
 
 PowerShell can also be used directly:
 
@@ -43,10 +43,14 @@ Limit the number of parallel build tasks with `-Jobs N`, for example `build.cmd 
 
 ```text
 build\
-  left4dead2.exe          rebuilt launcher (Release)
-  bin\                    engine and shared runtime DLLs
-  left4dead2\bin\         client.dll, server.dll, and related DLLs
-  debug\                  the Debug layout, including debug\left4dead2.exe
+  release\                Release layout (default)
+    left4dead2.exe        rebuilt launcher
+    bin\                  engine and shared runtime DLLs
+    left4dead2\bin\       client.dll, server.dll, and related DLLs
+  debug\                  Debug layout
+    left4dead2.exe        rebuilt debug launcher
+    bin\                  debug engine and shared runtime DLLs
+    left4dead2\bin\       debug client.dll, server.dll, and related DLLs
 ```
 
 The staging tree contains the compiled DLLs and launcher only. Copy them over the matching locations in a Left 4 Dead 2 installation to test them. The original build outputs remain in their project directories (`src\launcher_main\Release\left4dead2.exe` and `src\launcher_main\Debug\left4dead2.exe`).

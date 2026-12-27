@@ -189,8 +189,7 @@ foreach ($artifact in $artifacts) {
 # Collect the compiled DLLs and launcher in a standalone tree that mirrors
 # their locations in the game directory. No game assets or PDBs are copied.
 $stagedArtifacts = @($artifacts | Where-Object { $_.Stage })
-$stagingRoot = Join-Path $root 'build'
-if ($isDebug) { $stagingRoot = Join-Path $stagingRoot 'debug' }
+$stagingRoot = Join-Path (Join-Path $root 'build') $Configuration.ToLowerInvariant()
 Write-Step "Staging $($stagedArtifacts.Count) runtime files in $stagingRoot\"
 foreach ($artifact in $stagedArtifacts) {
     $source = Join-Path $root $artifact.Source
