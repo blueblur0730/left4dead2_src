@@ -132,7 +132,7 @@ Write-Host "    Jobs:    $Jobs"
 
 $isDebug = $Configuration -eq 'Debug'
 Write-Step "Rebuilding Left4Dead2.sln ($Configuration | Win32)"
-# Rebuild all 39 projects: 13 static libraries and 26 runtime targets. The
+# Rebuild all 47 projects: 21 static libraries and 26 runtime targets. The
 # static libraries must be produced with the same v142 runtime as the runtime
 # targets. The legacy VPC events are off in the curated project files, so
 # editing/building is confined to this tree.
