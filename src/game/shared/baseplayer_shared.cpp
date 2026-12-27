@@ -1597,17 +1597,8 @@ void CBasePlayer::CalcPlayerView( Vector& eyeOrigin, QAngle& eyeAngles, float& f
 	}
 #endif
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		VectorCopy( EyePosition() + GetEyeOffset(), eyeOrigin );
-		VectorCopy( EyeAngles() + GetEyeAngleOffset(), eyeAngles );
-	}
-	else
-	{
-		VectorCopy( EyePosition(), eyeOrigin );
-		VectorCopy( EyeAngles(), eyeAngles );
-	}
+	VectorCopy( EyePosition(), eyeOrigin );
+	VectorCopy( EyeAngles(), eyeAngles );
 
 #if defined( CLIENT_DLL )
 	if ( !prediction->InPrediction() )
@@ -1675,14 +1666,6 @@ void CBasePlayer::CalcVehicleView(
 	CacheVehicleView();
 	eyeOrigin = m_vecVehicleViewOrigin;
 	eyeAngles = m_vecVehicleViewAngles;
-
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		eyeAngles += GetEyeAngleOffset();
-		eyeOrigin += GetEyeOffset();
-	}
-	// TrackIR 
 
 #if defined( CLIENT_DLL )
 

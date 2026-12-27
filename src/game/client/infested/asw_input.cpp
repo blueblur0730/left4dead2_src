@@ -1175,11 +1175,4 @@ void CASWInput::ControllerMove( float frametime, CUserCmd *cmd )
 	}
 
 	JoyStickMove( frametime, cmd);
-
-	if ( engine->GetActiveSplitScreenPlayerSlot() == in_forceuser.GetInt() )
-	{
-		// TrackIR
-		TrackIRMove(frametime, cmd);
-		// TrackIR
-	}
 }

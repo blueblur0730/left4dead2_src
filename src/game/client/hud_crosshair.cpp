@@ -136,23 +136,11 @@ void CHudCrosshair::Paint( void )
 	Vector screen;
 	screen.Init();
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
+	// MattB - m_vecCrossHairOffsetAngle is the autoaim angle.
+	// if we're not using autoaim, just draw in the middle of the
+	// screen
+	if ( m_vecCrossHairOffsetAngle != vec3_angle )
 	{
-		C_BasePlayer* pPlayer = C_BasePlayer::GetLocalPlayer();
-		if ( !pPlayer )
-			return;
-
-		// TrackIR
-		// get the direction the player is aiming
-		Vector aimVector = pPlayer->GetAutoaimVector( AUTOAIM_5DEGREES );
-
-		// calculate where the bullet would go so we can draw the cross appropriately
-		Vector vecEnd = pPlayer->Weapon_ShootPosition() + aimVector * MAX_TRACE_LENGTH;
-
-		trace_t tr;
-		UTIL_TraceLine( pPlayer->Weapon_ShootPosition(), vecEnd, MASK_SHOT, pPlayer, COLLISION_GROUP_NONE, &tr );
-
 		QAngle angles;
 		Vector forward;
 		Vector point;
@@ -160,34 +148,8 @@ void CHudCrosshair::Paint( void )
 		// this code is wrong
 		angles = m_curViewAngles + m_vecCrossHairOffsetAngle;
 		AngleVectors( angles, &forward );
-
-		// need to project forward into an object to see how far this 
-		// vector should be!!
-		//forward *= 1000;
-
-		//VectorAdd( m_curViewOrigin, forward, point );
-		//ScreenTransform( point, screen );
-
-		ScreenTransform(tr.endpos, screen);
-	}
-	// TrackIR
-	else
-	{
-		// MattB - m_vecCrossHairOffsetAngle is the autoaim angle.
-		// if we're not using autoaim, just draw in the middle of the 
-		// screen
-		if ( m_vecCrossHairOffsetAngle != vec3_angle )
-		{
-			QAngle angles;
-			Vector forward;
-			Vector point;
-
-			// this code is wrong
-			angles = m_curViewAngles + m_vecCrossHairOffsetAngle;
-			AngleVectors( angles, &forward );
-			VectorAdd( m_curViewOrigin, forward, point );
-			ScreenTransform( point, screen );
-		}
+		VectorAdd( m_curViewOrigin, forward, point );
+		ScreenTransform( point, screen );
 	}
 
 	x += 0.5f * screen[0] * ScreenWidth() + 0.5f;

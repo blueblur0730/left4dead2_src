@@ -222,17 +222,6 @@ void ProcessCacheUsedMaterials()
 	}
 }
 
-static bool g_bHeadTrackingEnabled = false;
-
-bool IsHeadTrackingEnabled()
-{
-#if defined( HL2_CLIENT_DLL )
-	return g_bHeadTrackingEnabled;
-#else
-	return false;
-#endif
-}
-
 // True if -pressdemo is on the commandline. Use for showfloor demos, such as E3.
 static bool g_bPressDemoMode = false;
 bool IsPressDemoMode( void )
@@ -1570,9 +1559,6 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CGlobalVarsBase *pGloba
 
 	if ( CommandLine()->FindParm( "-makedevshots" ) )
 		g_MakingDevShots = true;
-
-	if ( CommandLine()->FindParm( "-headtracking" ) )
-		g_bHeadTrackingEnabled = true;
 
 	if ( CommandLine()->FindParm( "-pressdemo" ) )
 		g_bPressDemoMode = true;

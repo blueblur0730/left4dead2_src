@@ -1320,14 +1320,6 @@ public:
 		vecGroundVel = vec3_origin;
 	}
 
-	// TrackIR
-	const Vector&		GetEyeOffset() const;
-	void				SetEyeOffset( const Vector& v );
-
-	const QAngle &		GetEyeAngleOffset() const;
-	void				SetEyeAngleOffset( const QAngle & qa );
-	// TrackIR    
-
 	// Invalidates the abs state of all children
 	void InvalidatePhysicsRecursive( int nChangeFlags );
 
@@ -1767,11 +1759,6 @@ protected:
 	int								m_iCurrentThinkContext;
 
 
-	// TrackIR
-	Vector							m_vecEyeOffset;
-	QAngle							m_EyeAngleOffset;    
-
-	// TrackIR
 	int								m_spawnflags;
 
 	// Allow studio models to tell us what their m_nBody value is
@@ -2463,28 +2450,6 @@ inline ClientRenderHandle_t& CBaseEntity::RenderHandle()
 {
 	return m_hRender;
 }
-
-// TrackIR
-inline const Vector& CBaseEntity::GetEyeOffset() const 
-{ 
-	return m_vecEyeOffset; 
-}
-
-inline void CBaseEntity::SetEyeOffset( const Vector& v ) 
-{ 
-	m_vecEyeOffset = v; 
-}
-
-inline const QAngle & CBaseEntity::GetEyeAngleOffset() const 
-{ 
-	return m_EyeAngleOffset; 
-}
-
-inline void CBaseEntity::SetEyeAngleOffset( const QAngle & qa ) 
-{ 
-	m_EyeAngleOffset = qa; 
-}
-// TrackIR
 
 inline void	CBaseEntity::EyePositionZOnly( Vector *pPosition )
 {

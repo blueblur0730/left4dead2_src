@@ -239,7 +239,6 @@ if exist "$(TargetDir)"$(TargetName).pdb copy /Y "$(TargetDir)"$(TargetName).pdb
     <Library Include="..\..\lib\common\fileextd.lib" />
     <Library Include="..\..\lib\public\mathlib.lib" />
     <Library Include="..\..\lib\public\matsys_controls.lib" />
-    <Library Include="..\..\lib\public\npsclient.lib" />
     <Library Include="..\..\lib\public\particles.lib" />
     <Library Include="..\..\lib\public\raytrace.lib" />
     <Library Include="..\..\lib\public\steam_api.lib" />
@@ -1295,10 +1294,6 @@ if exist "$(TargetDir)"$(TargetName).pdb copy /Y "$(TargetDir)"$(TargetName).pdb
     <ClCompile Include="in_joystick.cpp" />
     <ClCompile Include="in_main.cpp" />
     <ClCompile Include="in_mouse.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="in_trackir.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>

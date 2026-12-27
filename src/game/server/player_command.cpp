@@ -396,11 +396,6 @@ void CPlayerMove::RunCommand ( CBasePlayer *player, CUserCmd *ucmd, IMoveHelper 
 		player->pl.v_angle = ucmd->viewangles + player->pl.anglechange;
 	}
 
-	// TrackIR
-	player->SetEyeAngleOffset(ucmd->headangles);
-	player->SetEyeOffset(ucmd->headoffset);
-	// TrackIR
-
 	// Call standard client pre-think
 	RunPreThink( player );
 

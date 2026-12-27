@@ -389,19 +389,7 @@ void CWeaponFrag::ThrowGrenade( CBasePlayer *pPlayer )
 	Vector	vecEye = pPlayer->EyePosition();
 	Vector	vForward, vRight;
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		vForward = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-		QAngle angles;
-		VectorAngles(vForward, angles);
-		AngleVectors( angles, NULL, &vRight, NULL );
-	}
-	else
-	{
-		pPlayer->EyeVectors( &vForward, &vRight, NULL );
-	}
-	// TrackIR
+	pPlayer->EyeVectors( &vForward, &vRight, NULL );
 
 	Vector vecSrc = vecEye + vForward * 18.0f + vRight * 8.0f;
 	CheckThrowPosition( pPlayer, vecEye, vecSrc );
@@ -430,19 +418,7 @@ void CWeaponFrag::LobGrenade( CBasePlayer *pPlayer )
 	Vector	vecEye = pPlayer->EyePosition();
 	Vector	vForward, vRight;
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		QAngle angles;
-		Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-		VectorAngles(vAim, angles);
-		AngleVectors( angles, &vForward, &vRight, NULL );
-	}
-	else
-	{
-		pPlayer->EyeVectors( &vForward, &vRight, NULL );
-	}
-	// TrackIR
+	pPlayer->EyeVectors( &vForward, &vRight, NULL );
 
 	Vector vecSrc = vecEye + vForward * 18.0f + vRight * 8.0f + Vector( 0, 0, -8 );
 	CheckThrowPosition( pPlayer, vecEye, vecSrc );

@@ -1284,10 +1284,7 @@ void CTeleportProjectile::SimTeleportThink()
 		else
 		{
 			ang = pEnt->GetAbsAngles();
-			Vector vecEyeOff = pEnt->GetEyeOffset();
-			vecEyeOff *= ( m_flTeleportSimTime - flSimRange[1] ) / ( flSimRange[0] - flSimRange[1] - 0.01 );
-
-			if ( CanTeleportPlayer( pos, vecEyeOff ) )
+			if ( CanTeleportPlayer( pos, vec3_origin ) )
 			{
 				pEnt->Teleport( &pos, &ang, &vec3_origin );
 				return;

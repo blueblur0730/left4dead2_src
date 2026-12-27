@@ -56,7 +56,6 @@ The staging tree contains the compiled DLLs and launcher only. Copy them over th
 The build uses archives under `src/lib`, plus the DirectX 9 libraries already in `src\DX9SDK\lib`. An unrelated collection of multi-platform `.lib` files is not a drop-in replacement for this tree.
 
 - **Built from this source tree:** `tier1`, `tier2`, `tier3`, `mathlib`, `bitmap`, `bonesetup`, `choreoobjects`, `dmxloader`, `particles`, `raytrace`, `responselib`, `matsys_controls`, `vgui_controls`, `appframework`, `socketlib`, `vtf`, `particles_server`, `shaderlib`, `vgui_surfacelib`, `videocfg`, and `vpklib`. The `tier0` and `vstdlib` DLL projects also generate their import libraries.
-- **Valve libraries supplied precompiled:** `npsclient.lib` only; its implementation source is not present in this tree.
 - **Third-party and SDK libraries:** Protobuf, libjpeg, bzip2, Crypto++, Steam API, Miles Sound System, NVIDIA and ATI texture compression, `fileextd`, DirectX 9 (`d3d9`, `d3dx9`, `dsound`, `dxguid`), Speex, and the DESKey archives in `src\tier0\DESKey`.
 
 `build.ps1` pulls only the libraries needed by these projects. The three compatibility builds replace the corresponding files in the working copy of `src/lib`; see [build-support/README.md](build-support/README.md) for their sources, hashes, and limitations. The telemetry library is a local link stub, not a functional telemetry implementation. Windows SDK, MSVC, and ATL libraries are supplied by the installed toolsets.

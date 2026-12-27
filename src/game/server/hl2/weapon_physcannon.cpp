@@ -408,17 +408,7 @@ static void ComputePlayerMatrix( CBasePlayer *pPlayer, matrix3x4_t &out )
 
 	QAngle angles;
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-		VectorAngles(vAim, angles);
-	}
-	else
-	{
-		angles = pPlayer->EyeAngles();
-	}
-	// TrackIR
+	angles = pPlayer->EyeAngles();
 
 	Vector origin = pPlayer->EyePosition();
 	
@@ -704,17 +694,7 @@ QAngle CGrabController::TransformAnglesToPlayerSpace( const QAngle &anglesIn, CB
 		matrix3x4_t test;
 		QAngle angleTest;
 
-		// TrackIR
-		if ( IsHeadTrackingEnabled() )
-		{
-			Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-			VectorAngles(vAim, angleTest);
-		}
-		else
-		{
-			angleTest = pPlayer->EyeAngles();
-		}
-		// TrackIR
+		angleTest = pPlayer->EyeAngles();
 
 		angleTest.x = 0;
 		AngleMatrix( angleTest, test );
@@ -728,18 +708,8 @@ QAngle CGrabController::TransformAnglesFromPlayerSpace( const QAngle &anglesIn, 
 	if ( m_bIgnoreRelativePitch )
 	{
 		matrix3x4_t test;
-		// TrackIR
 		QAngle angleTest;
-		if ( IsHeadTrackingEnabled() )
-		{
-			Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-			VectorAngles(vAim, angleTest);
-		}
-		else
-		{
-			angleTest = pPlayer->EyeAngles();
-		}
-		// TrackIR
+		angleTest = pPlayer->EyeAngles();
 		angleTest.x = 0;
 		AngleMatrix( angleTest, test );
 		return TransformAnglesToWorldSpace( anglesIn, test );
@@ -1166,16 +1136,7 @@ void CPlayerPickupController::Use( CBaseEntity *pActivator, CBaseEntity *pCaller
 		{
 			Shutdown( true );
 			Vector vecLaunch;
-			// TrackIR
-			if ( IsHeadTrackingEnabled() )
-			{
-				vecLaunch = m_pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-			}
-			else
-			{
-				m_pPlayer->EyeVectors( &vecLaunch );
-			}
-			// TrackIR
+			m_pPlayer->EyeVectors( &vecLaunch );
 
 			// JAY: Scale this with mass because some small objects really go flying
 			float massFactor = clamp( pPhys->GetMass(), 0.5, 15 );
@@ -2151,16 +2112,7 @@ void CWeaponPhysCannon::PrimaryAttack( void )
 	{
 		// Punch the object being held!!
 		Vector forward;
-		// TrackIR
-		if ( IsHeadTrackingEnabled() )
-		{
-			forward = pOwner->GetAutoaimVector(AUTOAIM_5DEGREES);
-		}
-		else
-		{
-			pOwner->EyeVectors( &forward );
-		}
-		// TrackIR
+		pOwner->EyeVectors( &forward );
 
 
 		// Validate the item is within punt range
@@ -2190,16 +2142,7 @@ void CWeaponPhysCannon::PrimaryAttack( void )
 	m_flNextPrimaryAttack = gpGlobals->curtime + 0.5f;
 
 	Vector forward;
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		forward = pOwner->GetAutoaimVector(AUTOAIM_5DEGREES);
-	}
-	else
-	{
-		pOwner->EyeVectors( &forward );
-	}
-	// TrackIR
+	pOwner->EyeVectors( &forward );
 
 	// NOTE: Notice we're *not* using the mega tracelength here
 	// when you have the mega cannon. Punting has shorter range.
@@ -2517,16 +2460,7 @@ bool CWeaponPhysCannon::AttachObject( CBaseEntity *pObject, const Vector &vPosit
 void CWeaponPhysCannon::FindObjectTrace( CBasePlayer *pPlayer, trace_t *pTraceResult )
 {
 	Vector forward;
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		forward = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-	}
-	else
-	{
-		pPlayer->EyeVectors( &forward );
-	}
-	// TrackIR
+	pPlayer->EyeVectors( &forward );
 
 	// Setup our positions
 	Vector	start = pPlayer->Weapon_ShootPosition();
@@ -2579,16 +2513,7 @@ CWeaponPhysCannon::FindObjectResult_t CWeaponPhysCannon::FindObject( void )
 	}
 	
 	Vector forward;
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		forward = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-	}
-	else
-	{
-		pPlayer->EyeVectors( &forward );
-	}
-	// TrackIR
+	pPlayer->EyeVectors( &forward );
 
 	// Setup our positions
 	Vector	start = pPlayer->Weapon_ShootPosition();
@@ -2811,17 +2736,7 @@ bool CGrabController::UpdateObject( CBasePlayer *pPlayer, float flError )
 	Vector forward, right, up;
 	QAngle playerAngles;
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-		VectorAngles(vAim, playerAngles);
-	}
-	else
-	{
-		playerAngles = pPlayer->EyeAngles();
-	}
-	// TrackIR
+	playerAngles = pPlayer->EyeAngles();
 
 	AngleVectors( playerAngles, &forward, &right, &up );
 

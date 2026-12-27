@@ -58,11 +58,6 @@ public:
 #if defined( HL2_DLL ) || defined( HL2_CLIENT_DLL )
 		entitygroundcontact.RemoveAll();
 #endif
-		// TrackIR
-		headangles.Init();
-		headoffset.Init();
-		// TrackIR
-
 #ifdef INFESTED_DLL
 		light_level = 0;
 #endif
@@ -91,11 +86,6 @@ public:
 #if defined( HL2_DLL ) || defined( HL2_CLIENT_DLL )
 		entitygroundcontact			= src.entitygroundcontact;
 #endif
-
-		// TrackIR
-		headangles			= src.headangles;
-		headoffset			= src.headoffset;
-		// TrackIR
 
 #ifdef INFESTED_DLL
 		light_level			= src.light_level;
@@ -171,11 +161,6 @@ public:
 #if defined( HL2_DLL ) || defined( HL2_CLIENT_DLL )
 	CUtlVector< CEntityGroundContact > entitygroundcontact;
 #endif
-
-	// TrackIR
-	QAngle headangles;
-	Vector headoffset;
-	// TrackIR
 
 #ifdef INFESTED_DLL	// track light level of current marine
 	byte light_level;

@@ -4912,7 +4912,6 @@ Vector CNPC_CombineAdvisorRoaming::Throw_GetTarget()
 		m_throw_lastThrowTgt = pPlayer->EyePosition();
 // 		UTIL_PredictedPosition( pPlayer, sk_advisor_roaming_throw_laglead.GetFloat(),
 // 			&m_throw_lastThrowTgt );
-// 		m_throw_lastThrowTgt += pPlayer->GetEyeOffset();
 
 		// Check if player is looking at advisor
 		Vector lookDirection;

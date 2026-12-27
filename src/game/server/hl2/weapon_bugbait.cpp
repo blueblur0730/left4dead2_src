@@ -265,19 +265,7 @@ void CWeaponBugBait::ThrowGrenade( CBasePlayer *pPlayer )
 {
 	Vector	vForward, vRight, vUp, vThrowPos, vThrowVel;
 	
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		QAngle angles;
-		Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-		VectorAngles(vAim, angles);
-		AngleVectors( angles, &vForward, &vRight, &vUp );
-	}
-	// TrackIR
-	else
-	{
-		pPlayer->EyeVectors( &vForward, &vRight, &vUp );
-	}
+	pPlayer->EyeVectors( &vForward, &vRight, &vUp );
 
 	vThrowPos = pPlayer->EyePosition();
 

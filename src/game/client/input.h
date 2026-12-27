@@ -21,9 +21,6 @@
 
 typedef unsigned long CRC32_t;
 
-// TrackIR
-extern QAngle	g_angleCenter;
-// TrackIR
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -161,13 +158,6 @@ protected:
 
 	void		ValidateUserCmd( CUserCmd *usercmd, int sequence_number );
 
-	// TrackIR
-	void		TrackIRMove ( float frametime, CUserCmd *cmd );
-	void		Init_TrackIR( void );
-	void		Shutdown_TrackIR( void );
-
-	bool		m_fTrackIRAvailable;
-	// TrackIR
 
 protected:
 	typedef struct

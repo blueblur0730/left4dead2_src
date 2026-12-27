@@ -1161,11 +1161,6 @@ void C_BaseEntity::Clear( void )
 
 	m_nLastThinkTick = gpGlobals->tickcount;
 
-	// TrackIR
-	m_vecEyeOffset.Init();
-	m_EyeAngleOffset.Init();
-	// TrackIR
-
 	// Remove prediction context if it exists
 #if !defined( NO_ENTITY_PREDICTION ) && defined( USE_PREDICTABLEID )
 	delete m_pPredictionContext;

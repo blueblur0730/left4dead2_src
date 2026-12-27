@@ -3191,7 +3191,7 @@ void C_TerrorPlayer::UpdateUseTarget( void )
 		if (  glowEntity && useEntity &&
 			pOldStaredAt == useEntity )
 		{
-			bool bInSmartlookRadius = (useEntity->GetAbsOrigin() - ( GetAbsOrigin() + GetEyeOffset() )).LengthSqr() <= ( PLAYER_SMARTLOOK_RADIUS * PLAYER_SMARTLOOK_RADIUS );
+			bool bInSmartlookRadius = (useEntity->GetAbsOrigin() - GetAbsOrigin()).LengthSqr() <= ( PLAYER_SMARTLOOK_RADIUS * PLAYER_SMARTLOOK_RADIUS );
 			C_BaseEntity *pMentionedObject = m_hLastMentionedStaredAtObject.Get();
 			if ( useEntity != pMentionedObject && bInSmartlookRadius &&
 				m_fStaredAtStartTime + stareInterval < gpGlobals->curtime	)

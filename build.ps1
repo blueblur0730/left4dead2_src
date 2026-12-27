@@ -59,7 +59,7 @@ $lfsLibraries = @(
     'common/vc8/cryptlib.lib',
     'public/bitmap.lib', 'public/bonesetup.lib', 'public/choreoobjects.lib',
     'public/dmxloader.lib', 'common/fileextd.lib', 'public/mathlib.lib',
-    'public/matsys_controls.lib', 'public/npsclient.lib', 'public/particles.lib',
+    'public/matsys_controls.lib', 'public/particles.lib',
     'public/raytrace.lib', 'public/steam_api.lib', 'public/tier0.lib',
     'public/tier1.lib', 'public/tier2.lib', 'public/tier3.lib',
     'public/vgui_controls.lib', 'public/videocfg.lib', 'public/vstdlib.lib',

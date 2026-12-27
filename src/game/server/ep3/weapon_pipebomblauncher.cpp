@@ -489,19 +489,7 @@ void CWeaponPipeBombLauncher::PrimaryAttack( void )
 	Vector vecSrc = pPlayer->Weapon_ShootPosition();
 	Vector	vecThrow;
 	// Don't autoaim on grenade tosses
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		QAngle anglesTemp;
-		Vector vAim = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-		VectorAngles(vAim, anglesTemp);
-		AngleVectors( anglesTemp + pPlayer->GetPunchAngle(), &vecThrow );
-		// TrackIR
-	}
-	else
-	{
-		AngleVectors( pPlayer->EyeAngles() + pPlayer->GetPunchAngle(), &vecThrow );
-	}
+	AngleVectors( pPlayer->EyeAngles() + pPlayer->GetPunchAngle(), &vecThrow );
 	
 	VectorScale( vecThrow, 1000.0f, vecThrow );
 	

@@ -318,17 +318,6 @@ ConVar ai_post_frame_navigation( "ai_post_frame_navigation", "0" );
 class CPostFrameNavigationHook;
 extern CPostFrameNavigationHook *PostFrameNavigationSystem( void );
 
-static bool g_bHeadTrackingEnabled = false;
-
-bool IsHeadTrackingEnabled()
-{
-#if defined( HL2_DLL )
-	return g_bHeadTrackingEnabled;
-#else
-	return false;
-#endif
-}
-
 // True if -pressdemo is on the commandline. Use for showfloor demos, such as E3.
 static bool g_bPressDemoMode = false;
 bool IsPressDemoMode( void )
@@ -825,9 +814,6 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 	// Yes, both the client and game .dlls will try to Connect, the soundemittersystem.dll will handle this gracefully
 	if ( !soundemitterbase->Connect( appSystemFactory ) )
 		return false;
-
-	if ( CommandLine()->FindParm( "-headtracking" ) )
-		g_bHeadTrackingEnabled = true;
 
 	if ( CommandLine()->FindParm( "-pressdemo" ) )
 		g_bPressDemoMode = true;

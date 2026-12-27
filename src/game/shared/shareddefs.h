@@ -885,8 +885,6 @@ enum
 #define COMMENTARY_BUTTONS		(IN_USE)
 #endif
 
-bool IsHeadTrackingEnabled();
-
 // True if -pressdemo is on the commandline. Use for showfloor demos, such as E3.
 
 bool IsPressDemoMode();

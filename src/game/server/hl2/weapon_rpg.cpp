@@ -1682,19 +1682,7 @@ void CWeaponRPG::PrimaryAttack( void )
 
 	Vector	vForward, vRight, vUp;
 
-	// TrackIR
-	if ( IsHeadTrackingEnabled() )
-	{
-		QAngle angles;
-		Vector vAim = pOwner->GetAutoaimVector(AUTOAIM_5DEGREES);
-		VectorAngles(vAim, angles);
-		AngleVectors( angles, &vForward, &vRight, &vUp );
-	}
-	else
-	{
-		pOwner->EyeVectors( &vForward, &vRight, &vUp );
-	}
-	// TrackIR
+	pOwner->EyeVectors( &vForward, &vRight, &vUp );
 
 	Vector	muzzlePoint = pOwner->Weapon_ShootPosition() + vForward * 12.0f + vRight * 6.0f + vUp * -3.0f;
 
@@ -2019,16 +2007,7 @@ void CWeaponRPG::UpdateLaserPosition( Vector vecMuzzlePos, Vector vecEndPos )
 		}
 		else
 		{
-			// TrackIR
-			if ( IsHeadTrackingEnabled() )
-			{
-				forward = pPlayer->GetAutoaimVector(AUTOAIM_5DEGREES);
-			}
-			else
-			{
-				pPlayer->EyeVectors( &forward );
-			}
-			// TrackIR
+			pPlayer->EyeVectors( &forward );
 		}
 
 		vecEndPos = vecMuzzlePos + ( forward * MAX_TRACE_LENGTH );

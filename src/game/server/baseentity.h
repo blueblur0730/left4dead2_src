@@ -1298,14 +1298,6 @@ public:
 	virtual const Vector &GetViewOffset() const;
 	virtual void SetViewOffset( const Vector &v );
 
-	// TrackIR
-	const Vector&		GetEyeOffset() const;
-	void				SetEyeOffset( const Vector& v );
-
-	const QAngle &		GetEyeAngleOffset() const;
-	void				SetEyeAngleOffset( const QAngle & qa );
-	// TrackIR
-
 	// NOTE: Setting the abs velocity in either space will cause a recomputation
 	// in the other space, so setting the abs velocity will also set the local vel
 	void			SetLocalVelocity( const Vector &vecVelocity );
@@ -1736,11 +1728,6 @@ public:
 protected:
 	// Which frame did I simulate?
 	int						m_nSimulationTick;
-
-	// TrackIR
-	Vector							m_vecEyeOffset;
-	QAngle							m_EyeAngleOffset;
-	// TrackIR
 
 	// FIXME: Make this private! Still too many references to do so...
 	CNetworkVar( int, m_spawnflags );
@@ -2884,28 +2871,6 @@ inline Vector	CBaseEntity::EarPosition( void ) const			// position of ears
 {
 	return const_cast<CBaseEntity*>(this)->EarPosition();
 }
-
-// TrackIR
-inline const Vector& CBaseEntity::GetEyeOffset() const 
-{ 
-	return m_vecEyeOffset; 
-}
-
-inline void CBaseEntity::SetEyeOffset( const Vector& v ) 
-{ 
-	m_vecEyeOffset = v; 
-}
-
-inline const QAngle & CBaseEntity::GetEyeAngleOffset() const 
-{ 
-	return m_EyeAngleOffset; 
-}
-
-inline void CBaseEntity::SetEyeAngleOffset( const QAngle & qa ) 
-{ 
-	m_EyeAngleOffset = qa; 
-}
-// TrackIR
 
 inline float CBaseEntity::GetDistanceToEntity( const CBaseEntity *other ) const
 {

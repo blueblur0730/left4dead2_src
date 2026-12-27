@@ -457,7 +457,6 @@ $Project
 					"$SRCDIR\public\phonemeconverter.cpp"				\
 					"hud_lcd.cpp"										\
 					"in_mouse.cpp"										\
-					"in_trackir.cpp"									\
 					"rendertexture.cpp"									
 					{
 						$Configuration
@@ -1161,7 +1160,6 @@ $Project
 		$Lib	"$LIBPUBLIC\dmxloader"
 		$Lib	"$LIBPUBLIC\mathlib"
 		$Lib	"$LIBPUBLIC\matsys_controls"
-		$Lib	"$LIBPUBLIC\npsclient"			[$WIN32||$WIN64]
 		$Lib	"$LIBPUBLIC\tier1"
 		$Lib	"$LIBPUBLIC\particles"
 		$Lib	"$LIBPUBLIC\raytrace"

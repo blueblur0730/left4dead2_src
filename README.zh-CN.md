@@ -56,7 +56,6 @@ build\
 构建使用 `src/lib` 中的静态库，以及 `src\DX9SDK\lib` 中已有的 DirectX 9 库。任意收集的多平台 `.lib` 文件不能直接替代本工程要求的库。
 
 - **由本源码树编译：** `tier1`、`tier2`、`tier3`、`mathlib`、`bitmap`、`bonesetup`、`choreoobjects`、`dmxloader`、`particles`、`raytrace`、`responselib`、`matsys_controls`、`vgui_controls`、`appframework`、`socketlib`、`vtf`、`particles_server`、`shaderlib`、`vgui_surfacelib`、`videocfg` 和 `vpklib`。`tier0` 与 `vstdlib` 的 DLL 工程还会生成各自的导入库。
-- **Valve 提供的预编译库：** 仅 `npsclient.lib`；本源码树中没有其实现源码。
 - **第三方及 SDK 库：** Protobuf、libjpeg、bzip2、Crypto++、Steam API、Miles Sound System、NVIDIA 与 ATI 纹理压缩库、`fileextd`、DirectX 9（`d3d9`、`d3dx9`、`dsound`、`dxguid`）、Speex，以及 `src\tier0\DESKey` 中的 DESKey 静态库。
 
 `build.ps1` 只拉取这些工程需要的库。三个兼容库会替换 `src/lib` 工作区中的对应文件；其源码、哈希和限制见 [build-support/README.md](build-support/README.md)。遥测库是本地链接占位，不提供真正的遥测功能。Windows SDK、MSVC 和 ATL 库由已安装的工具集提供。

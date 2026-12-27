@@ -174,19 +174,6 @@ void WriteUsercmd( bf_write *buf, const CUserCmd *to, const CUserCmd *from )
 		buf->WriteOneBit( 0 );
 	}
 #endif
-
-	if ( IsHeadTrackingEnabled() )
-	{
-		// TrackIR head angles
-		WriteUserCmdDeltaAngle( buf, "headangles[0]", from->headangles[ 0 ], to->headangles[ 0 ], 16 );
-		WriteUserCmdDeltaAngle( buf, "headangles[1]", from->headangles[ 1 ], to->headangles[ 1 ], 16 );
-		WriteUserCmdDeltaAngle( buf, "headangles[2]", from->headangles[ 2 ], to->headangles[ 2 ], 8 );
-
-		// TrackIR head offset
-		WriteUserCmdDeltaVec3Coord( buf, "headoffset", from->headoffset, to->headoffset );
-
-		// TrackIR
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -317,31 +304,5 @@ void ReadUsercmd( bf_read *buf, CUserCmd *move, CUserCmd *from )
 		}
 	}
 #endif
-
-	if ( IsHeadTrackingEnabled() )
-	{
-		// TrackIR head angles
-		if ( buf->ReadOneBit() )
-		{
-			move->headangles[0] = buf->ReadBitAngle( 16 );
-		}
-
-		if ( buf->ReadOneBit() )
-		{
-			move->headangles[1] = buf->ReadBitAngle( 16 );
-		}
-
-		if ( buf->ReadOneBit() )
-		{
-			move->headangles[2] = buf->ReadBitAngle( 8 );
-		}
-
-		// TrackIR head offset
-		if ( buf->ReadOneBit() )
-		{
-			buf->ReadBitVec3Coord(move->headoffset);
-		}
-		// TrackIR
-	}
 
 }
