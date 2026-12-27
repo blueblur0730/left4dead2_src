@@ -4,6 +4,7 @@
 
 Windows build configuration and compatibility fixes for the Left 4 Dead 2 source tree.
 
+This project is provided solely for learning, research, and technical exchange. **Commercial use is prohibited**, including resale, paid distribution, or any other profit-making use.
 
 ## Requirements
 
