@@ -26,30 +26,34 @@ The script:
 
 1. Initializes `src/lib` and materializes the required static libraries with Git LFS.
 2. Installs the v142-compatible `libprotobuf.lib`, `jpeglib.lib`, and `bzip2.lib` from `build-support\win32-v142`.
-3. Rebuilds all 39 projects in `Left4Dead2.sln` as **Release | Win32** with the v142 toolset.
-4. Verifies every build output and stages the 25 compiled DLLs under `build\`.
+3. Rebuilds all 39 projects in `Left4Dead2.sln` as **Release | Win32** with the v142 toolset by default.
+4. Verifies every build output and stages the compiled DLLs and rebuilt `left4dead2.exe` under `build\`.
 
 PowerShell can also be used directly:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+# Unoptimized debug build with PDB symbols, staged under build\debug\
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Configuration Debug
 ```
 
-Limit the number of parallel build tasks with `-Jobs N`, for example `build.cmd -Jobs 8`.
+Limit the number of parallel build tasks with `-Jobs N`, for example `build.cmd -Jobs 8` or `build.cmd -Configuration Debug -Jobs 8`.
 
 ## Output
 
 ```text
 build\
+  left4dead2.exe          rebuilt launcher (Release)
   bin\                    engine and shared runtime DLLs
   left4dead2\bin\         client.dll, server.dll, and related DLLs
+  debug\                  the Debug layout, including debug\left4dead2.exe
 ```
 
-The staging tree contains DLLs only. The rebuilt launcher is at `src\launcher_main\Release\left4dead2.exe`. Copy the DLLs over the matching locations in a Left 4 Dead 2 installation to test them.
+The staging tree contains the compiled DLLs and launcher only. Copy them over the matching locations in a Left 4 Dead 2 installation to test them. The original build outputs remain in their project directories (`src\launcher_main\Release\left4dead2.exe` and `src\launcher_main\Debug\left4dead2.exe`).
 
 ## Dependencies
 
-The build uses the Win32 Release archives under `src/lib`, plus the DirectX 9 libraries already in `src\DX9SDK\lib`. An unrelated collection of multi-platform `.lib` files is not a drop-in replacement for this tree.
+The build uses archives under `src/lib`, plus the DirectX 9 libraries already in `src\DX9SDK\lib`. An unrelated collection of multi-platform `.lib` files is not a drop-in replacement for this tree.
 
 - **Built from this source tree:** `tier1`, `tier2`, `tier3`, `mathlib`, `bitmap`, `bonesetup`, `choreoobjects`, `dmxloader`, `particles`, `raytrace`, `responselib`, `matsys_controls`, and `vgui_controls`. The `tier0` and `vstdlib` DLL projects also generate their import libraries.
 - **Valve libraries supplied precompiled:** `appframework.lib`, `socketlib.lib`, `vtf.lib`, `particles_server.lib`, `shaderlib.lib`, `vgui_surfacelib.lib`, `videocfg.lib`, `vpklib.lib`, and `npsclient.lib`.

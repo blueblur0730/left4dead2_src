@@ -78,6 +78,8 @@
 
 # Module build output trees
 src/**/Release/
+src/**/Debug/
+src/**/Debug_*/
 src/**/Release_*/
 src/utils/xbox/matchscore/matchscore/obj/
 src/utils/xbox/matchscore/matchscore/bin/

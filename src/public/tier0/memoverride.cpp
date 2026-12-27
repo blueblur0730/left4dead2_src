@@ -861,12 +861,16 @@ int __cdecl _CrtDbgReportW( int nRptType, const wchar_t *szFile, int nLine,
 	return 0;
 }
 
+// The Universal CRT declares _VCrtDbgReportA with a different, ANSI signature.
+// Do not redefine the legacy CRT-internal hook when building against it.
+#if _MSC_VER < 1900
 int __cdecl _VCrtDbgReportA( int nRptType, const wchar_t * szFile, int nLine, 
 							 const wchar_t * szModule, const wchar_t * szFormat, va_list arglist )
 {
 	Assert(0);
 	return 0;
 }
+#endif // _MSC_VER < 1900
 
 int __cdecl _CrtSetReportHook2( int mode, _CRT_REPORT_HOOK pfnNewHook )
 {
@@ -1038,11 +1042,13 @@ void __cdecl _aligned_free_dbg( void * memblock)
     _aligned_free(memblock);
 }
 
+#if _MSC_VER < 1900
 size_t __cdecl _CrtSetDebugFillThreshold( size_t _NewDebugFillThreshold)
 {
 	Assert(0);
     return 0;
 }
+#endif // _MSC_VER < 1900
 
 //===========================================
 // NEW!!! 64-bit

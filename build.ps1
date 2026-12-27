@@ -1,5 +1,7 @@
 [CmdletBinding()]
 param(
+    [ValidateSet('Release', 'Debug')]
+    [string]$Configuration = 'Release',
     [int]$Jobs = [Environment]::ProcessorCount
 )
 
@@ -128,12 +130,13 @@ Write-Host "    v142:    $($v142.FullName)"
 Write-Host "    ATL:     $($atl.FullName)"
 Write-Host "    Jobs:    $Jobs"
 
-Write-Step 'Rebuilding Left4Dead2.sln (Release | Win32)'
+$isDebug = $Configuration -eq 'Debug'
+Write-Step "Rebuilding Left4Dead2.sln ($Configuration | Win32)"
 # Rebuild all 39 projects: 13 static libraries and 26 runtime targets. The
 # static libraries must be produced with the same v142 runtime as the runtime
 # targets. The legacy VPC events are off in the curated project files, so
 # editing/building is confined to this tree.
-& $msbuild (Join-Path $root 'Left4Dead2.sln') /nologo "/m:$Jobs" /t:Rebuild /v:minimal /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0
+& $msbuild (Join-Path $root 'Left4Dead2.sln') /nologo "/m:$Jobs" /t:Rebuild /v:minimal "/p:Configuration=$Configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0
 if ($LASTEXITCODE -ne 0) { throw "MSBuild failed with exit code $LASTEXITCODE." }
 
 Write-Step 'Collecting build artifacts'
@@ -142,7 +145,7 @@ $artifacts = @(
     @{ Source = 'src\game\server\Release_left4dead2\server.dll';                   Stage = 'left4dead2\bin\server.dll' }
     @{ Source = 'src\game\client\Release_left4dead2\client.dll';                   Stage = 'left4dead2\bin\client.dll' }
     @{ Source = 'src\launcher\Release\launcher.dll';                               Stage = 'bin\launcher.dll' }
-    @{ Source = 'src\launcher_main\Release\left4dead2.exe' }
+    @{ Source = 'src\launcher_main\Release\left4dead2.exe';              Stage = 'left4dead2.exe' }
     @{ Source = 'src\datacache\Release\datacache.dll';                             Stage = 'bin\datacache.dll' }
     @{ Source = 'src\filesystem\Release_Stdio\filesystem_stdio.dll';               Stage = 'bin\filesystem_stdio.dll' }
     @{ Source = 'src\gameui\Release\gameui.dll';                                   Stage = 'bin\gameui.dll' }
@@ -165,6 +168,16 @@ $artifacts = @(
     @{ Source = 'src\vscript\Release\vscript.dll';                                 Stage = 'bin\vscript.dll' }
     @{ Source = 'src\vstdlib\Release\vstdlib.dll';                                 Stage = 'bin\vstdlib.dll' }
 )
+if ($isDebug) {
+    foreach ($artifact in $artifacts) {
+        $artifact.Source = $artifact.Source.
+            Replace('\Release_left4dead2\', '\Debug_left4dead2\').
+            Replace('\Release_Stdio\', '\Debug_Stdio\').
+            Replace('\Release_dbg\', '\Debug_dbg\').
+            Replace('\Release_dx9\', '\Debug_dx9\').
+            Replace('\Release\', '\Debug\')
+    }
+}
 foreach ($artifact in $artifacts) {
     $relative = $artifact.Source
     $file = Join-Path $root $relative
@@ -173,12 +186,13 @@ foreach ($artifact in $artifacts) {
     Write-Host ("    {0}  {1,10:N0} bytes  SHA-256 {2}" -f $relative, (Get-Item -LiteralPath $file).Length, $hash)
 }
 
-# Collect the compiled DLLs in a standalone tree that mirrors their locations
-# in the game directory. Only DLLs are staged; no game assets or PDBs are copied.
-$dllArtifacts = @($artifacts | Where-Object { $_.Stage })
+# Collect the compiled DLLs and launcher in a standalone tree that mirrors
+# their locations in the game directory. No game assets or PDBs are copied.
+$stagedArtifacts = @($artifacts | Where-Object { $_.Stage })
 $stagingRoot = Join-Path $root 'build'
-Write-Step "Staging $($dllArtifacts.Count) DLLs in build\"
-foreach ($artifact in $dllArtifacts) {
+if ($isDebug) { $stagingRoot = Join-Path $stagingRoot 'debug' }
+Write-Step "Staging $($stagedArtifacts.Count) runtime files in $stagingRoot\"
+foreach ($artifact in $stagedArtifacts) {
     $source = Join-Path $root $artifact.Source
     $destination = Join-Path $stagingRoot $artifact.Stage
     $destinationDirectory = Split-Path -Parent $destination
@@ -188,7 +202,7 @@ foreach ($artifact in $dllArtifacts) {
     Copy-Item -LiteralPath $source -Destination $destination -Force
     $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
     $destinationHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
-    if ($sourceHash -ne $destinationHash) { throw "Staged DLL does not match its build output: $($artifact.Stage)" }
+    if ($sourceHash -ne $destinationHash) { throw "Staged file does not match its build output: $($artifact.Stage)" }
     Write-Host "    $($artifact.Stage)"
 }
 Write-Host 'Build completed successfully.' -ForegroundColor Green

@@ -67,10 +67,11 @@
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>..\common;..\public;..\public\tier0;..\public\tier1;.\;.\audio;.\audio\private;.\audio\public;..\dx9sdk\include</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=engine;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=engine;_DLL_EXT=.dll;DLLNAME=engine;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;;;USE_CONVARS;VOICE_OVER_IP;BUMPMAP;__USEA3D;_ADD_EAX_;ENGINE_DLL;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;USE_BREAKPAD_HANDLER;fopen=dont_use_fopen;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=$(MSBuildProjectDirectory);_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <UndefinePreprocessorDefinitions>_DEBUG;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <ExceptionHandling>false</ExceptionHandling>
-      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
-      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <BufferSecurityCheck>true</BufferSecurityCheck>
       <EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet>
       <FloatingPointModel>Fast</FloatingPointModel>
@@ -100,8 +101,8 @@
       <ShowProgress>NotSet</ShowProgress>
       <OutputFile>$(OutDir)\engine.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
-      <AdditionalLibraryDirectories>..\lib\common;..\lib\public;..\lib\common\vc7;..\dx9sdk\lib</AdditionalLibraryDirectories>
-      <IgnoreSpecificDefaultLibraries>libc;libcd;libcmt</IgnoreSpecificDefaultLibraries>
+      <AdditionalLibraryDirectories>..\lib\debug;..\lib\common;..\lib\public;..\lib\common\vc7;..\dx9sdk\lib</AdditionalLibraryDirectories>
+      <IgnoreSpecificDefaultLibraries>libc;libcd</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)/$(TargetName).pdb</ProgramDatabaseFile>
       <SubSystem>Windows</SubSystem>

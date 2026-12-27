@@ -26,30 +26,34 @@ build.cmd
 
 1. 初始化 `src/lib`，并用 Git LFS 拉取所需的静态库实体。
 2. 从 `build-support\win32-v142` 安装兼容 v142 的 `libprotobuf.lib`、`jpeglib.lib` 和 `bzip2.lib`。
-3. 使用 v142 工具集，以 **Release | Win32** 全量重建 `Left4Dead2.sln` 中的 39 个工程。
-4. 校验全部编译产物，并将 25 个编译好的 DLL 按目录结构放入根目录 `build\`。
+3. 默认使用 v142 工具集，以 **Release | Win32** 全量重建 `Left4Dead2.sln` 中的 39 个工程。
+4. 校验全部编译产物，并将编译好的 DLL 和重新编译的 `left4dead2.exe` 按目录结构放入根目录 `build\`。
 
 也可以直接调用 PowerShell：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+# 关闭优化的 Debug 构建，带 PDB 符号并输出到 build\debug\
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Configuration Debug
 ```
 
-限制并行任务数可添加 `-Jobs N`，例如 `build.cmd -Jobs 8`。
+限制并行任务数可添加 `-Jobs N`，例如 `build.cmd -Jobs 8` 或 `build.cmd -Configuration Debug -Jobs 8`。
 
 ## 输出
 
 ```text
 build\
+  left4dead2.exe          重新编译的启动器（Release）
   bin\                    engine 和共享运行时 DLL
   left4dead2\bin\         client.dll、server.dll 及相关 DLL
+  debug\                  Debug 配置对应的同样目录结构，包括 debug\left4dead2.exe
 ```
 
-暂存目录只包含 DLL。重新编译的启动器位于 `src\launcher_main\Release\left4dead2.exe`。测试时，将 DLL 覆盖到 Left 4 Dead 2 安装目录的对应位置。
+暂存目录只包含编译好的 DLL 和启动器。测试时，将它们覆盖到 Left 4 Dead 2 安装目录的对应位置。原始编译输出仍位于各工程目录（`src\launcher_main\Release\left4dead2.exe` 与 `src\launcher_main\Debug\left4dead2.exe`）。
 
 ## 依赖库
 
-构建使用 `src/lib` 中的 Win32 Release 静态库，以及 `src\DX9SDK\lib` 中已有的 DirectX 9 库。任意收集的多平台 `.lib` 文件不能直接替代本工程要求的库。
+构建使用 `src/lib` 中的静态库，以及 `src\DX9SDK\lib` 中已有的 DirectX 9 库。任意收集的多平台 `.lib` 文件不能直接替代本工程要求的库。
 
 - **由本源码树编译：** `tier1`、`tier2`、`tier3`、`mathlib`、`bitmap`、`bonesetup`、`choreoobjects`、`dmxloader`、`particles`、`raytrace`、`responselib`、`matsys_controls` 和 `vgui_controls`。`tier0` 与 `vstdlib` 的 DLL 工程还会生成各自的导入库。
 - **Valve 提供的预编译库：** `appframework.lib`、`socketlib.lib`、`vtf.lib`、`particles_server.lib`、`shaderlib.lib`、`vgui_surfacelib.lib`、`videocfg.lib`、`vpklib.lib` 和 `npsclient.lib`。
