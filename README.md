@@ -27,13 +27,13 @@ The script:
 1. Initializes `src/lib` and materializes the required static libraries with Git LFS.
 2. Installs the v142-compatible `libprotobuf.lib`, `jpeglib.lib`, and `bzip2.lib` from `build-support\win32-v142`.
 3. Rebuilds all 47 projects in `Left4Dead2.sln` as **Release | Win32** with the v142 toolset by default.
-4. Verifies every build output and stages the compiled DLLs and rebuilt `left4dead2.exe` under `build\release\`.
+4. Verifies every build output and stages the compiled DLLs and rebuilt `left4dead2.exe` under `build`.
 
 PowerShell can also be used directly:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-# Unoptimized debug build with PDB symbols, staged under build\debug\
+# Unoptimized debug build with PDB symbols, staged under build\x86\debug\
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Configuration Debug
 ```
 
@@ -43,14 +43,18 @@ Limit the number of parallel build tasks with `-Jobs N`, for example `build.cmd 
 
 ```text
 build\
-  release\                Release layout (default)
-    left4dead2.exe        rebuilt launcher
-    bin\                  engine and shared runtime DLLs
-    left4dead2\bin\       client.dll, server.dll, and related DLLs
-  debug\                  Debug layout
-    left4dead2.exe        rebuilt debug launcher
-    bin\                  debug engine and shared runtime DLLs
-    left4dead2\bin\       debug client.dll, server.dll, and related DLLs
+  x86\                    Win32 (32-bit) staging
+    release\              Release layout (default)
+      left4dead2.exe      rebuilt launcher
+      bin\                engine and shared runtime DLLs
+      left4dead2\bin\     client.dll, server.dll, and related DLLs
+    debug\                Debug layout
+      left4dead2.exe      rebuilt debug launcher
+      bin\                debug engine and shared runtime DLLs
+      left4dead2\bin\     debug client.dll, server.dll, and related DLLs
+  x64\                    reserved native 64-bit staging (not built yet)
+    release\
+    debug\
 ```
 
 The staging tree contains the compiled DLLs and launcher only. Copy them over the matching locations in a Left 4 Dead 2 installation to test them. The original build outputs remain in their project directories (`src\launcher_main\Release\left4dead2.exe` and `src\launcher_main\Debug\left4dead2.exe`).
