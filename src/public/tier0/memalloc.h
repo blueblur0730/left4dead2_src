@@ -628,6 +628,26 @@ public:
 			MemAlloc_FreeAligned( pData, pFileName, nLine );
 		}
 	}
+
+	void *operator new[]( size_t nSize )
+	{
+		return MemAlloc_AllocAligned( nSize, bytesAlignment );
+	}
+
+	void *operator new[]( size_t nSize, int nBlockUse, const char *pFileName, int nLine )
+	{
+		return MemAlloc_AllocAlignedFileLine( nSize, bytesAlignment, pFileName, nLine );
+	}
+
+	void operator delete[]( void *pData )
+	{
+		if ( pData ) MemAlloc_FreeAligned( pData );
+	}
+
+	void operator delete[]( void *pData, int nBlockUse, const char *pFileName, int nLine )
+	{
+		if ( pData ) MemAlloc_FreeAligned( pData, pFileName, nLine );
+	}
 };
 
 #endif /* TIER0_MEMALLOC_H */

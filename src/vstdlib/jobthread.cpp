@@ -174,7 +174,7 @@ private:
 //
 //-----------------------------------------------------------------------------
 
-class CThreadPool : public CRefCounted1<IThreadPool, CRefCountServiceMT>
+class CThreadPool : public CAlignedNewDelete<16, CRefCounted1<IThreadPool, CRefCountServiceMT>>
 {
 public:
 	CThreadPool();
@@ -320,7 +320,7 @@ public:
 
 //-----------------------------------------------------------------------------
 
-class CJobThread : public CWorkerThread
+class CJobThread : public CAlignedNewDelete<16, CWorkerThread>
 {
 public:
 	CJobThread( CThreadPool *pOwner, int iThread ) : 

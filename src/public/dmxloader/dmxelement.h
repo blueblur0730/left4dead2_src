@@ -233,8 +233,8 @@ struct DmxElementUnpackStructure_t
 					int k;														\
 					for ( k = j+1; k < 8*sizeof(_type); ++k )					\
 					{															\
-						unsigned int temp = ((unsigned int)pTest[i]) & ( 1 << k ) ;		\
-						if ( temp != 0 )										\
+						unsigned int innerBit = ((unsigned int)pTest[i]) & ( 1 << k ) ;		\
+						if ( innerBit != 0 )										\
 							continue;											\
 						break;													\
 					}															\

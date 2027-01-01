@@ -48,6 +48,10 @@ static bool GetValueToAutoRef( CScriptAutoRef &out, // remaining parameters are 
 
 
 /// A way to copy an AI_Response, which is usually discouraged but the only way that Squirrel can be permitted to safely hold on to a response.
+#if defined( USE_MEM_DEBUG )
+#undef new
+#endif
+
 class AI_ResponseScriptWrapper : public AI_Response
 {
 public:
@@ -63,7 +67,17 @@ public:
 	*/
 	~AI_ResponseScriptWrapper();
 
+	// AI_ResponseParams contains 32-byte aligned members on this ABI.
+	void *operator new( size_t nSize ) { return MemAlloc_AllocAligned( nSize, 32 ); }
+	void *operator new( size_t nSize, int, const char *pFileName, int nLine ) { return MemAlloc_AllocAlignedFileLine( nSize, 32, pFileName, nLine ); }
+	void operator delete( void *pData ) { if ( pData ) MemAlloc_FreeAligned( pData ); }
+	void operator delete( void *pData, int, const char *pFileName, int nLine ) { if ( pData ) MemAlloc_FreeAligned( pData, pFileName, nLine ); }
+
 };
+
+#if defined( USE_MEM_DEBUG )
+#define new MEMALL_DEBUG_NEW
+#endif
 
 AI_ResponseScriptWrapper::~AI_ResponseScriptWrapper()
 {

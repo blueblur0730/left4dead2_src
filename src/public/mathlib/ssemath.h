@@ -3054,6 +3054,16 @@ class ALIGN16 FourVectors
 public:
 	fltx4 x, y, z;
 
+	// Keep local and array allocations aligned for fltx4 members.
+	void *operator new( size_t nSize ) { return MemAlloc_AllocAligned( nSize, 16 ); }
+	void *operator new( size_t nSize, int, const char *pFileName, int nLine ) { return MemAlloc_AllocAlignedFileLine( nSize, 16, pFileName, nLine ); }
+	void *operator new[]( size_t nSize ) { return MemAlloc_AllocAligned( nSize, 16 ); }
+	void *operator new[]( size_t nSize, int, const char *pFileName, int nLine ) { return MemAlloc_AllocAlignedFileLine( nSize, 16, pFileName, nLine ); }
+	void operator delete( void *pData ) { if ( pData ) MemAlloc_FreeAligned( pData ); }
+	void operator delete( void *pData, int, const char *pFileName, int nLine ) { if ( pData ) MemAlloc_FreeAligned( pData, pFileName, nLine ); }
+	void operator delete[]( void *pData ) { if ( pData ) MemAlloc_FreeAligned( pData ); }
+	void operator delete[]( void *pData, int, const char *pFileName, int nLine ) { if ( pData ) MemAlloc_FreeAligned( pData, pFileName, nLine ); }
+
 	FourVectors(void)
 	{
 	}

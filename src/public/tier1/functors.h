@@ -415,7 +415,6 @@ FUNC_GENERATE_ALL( DEFINE_MEMBER_FUNC_PROXY );
 //
 //-----------------------------------------------------------------------------
 
-#include "tier0/memdbgon.h"
 
 typedef CRefCounted1<CFunctor, CRefCountServiceMT> CFunctorBase;
 
@@ -441,7 +440,12 @@ FUNC_GENERATE_ALL( DEFINE_FUNCTOR_TEMPLATE );
 	public: \
 		CMemberFunctor##N( OBJECT_TYPE_PTR pObject, FUNCTION_TYPE pfnProxied FUNC_ARG_FORMAL_PARAMS_##N ) : m_Proxy( pObject, pfnProxied ) FUNC_CALL_ARGS_INIT_##N {} \
 		void operator()() { m_Proxy(FUNC_CALL_MEMBER_ARGS_##N); } \
-		\
+ \
+		void *operator new( size_t nSize ) { return MemAlloc_AllocAligned( nSize, 16 ); } \
+		void *operator new( size_t, void *pMemory ) { return pMemory; } \
+		void *operator new( size_t nSize, int, const char *pFileName, int nLine ) { return MemAlloc_AllocAlignedFileLine( nSize, 16, pFileName, nLine ); } \
+		void operator delete( void *pData ) { if ( pData ) MemAlloc_FreeAligned( pData ); } \
+		void operator delete( void *pData, int, const char *pFileName, int nLine ) { if ( pData ) MemAlloc_FreeAligned( pData, pFileName, nLine ); } \
 	private: \
 		CMemberFuncProxy##N<OBJECT_TYPE_PTR, FUNCTION_TYPE FUNC_BASE_TEMPLATE_ARG_PARAMS_##N, MEM_POLICY> m_Proxy; \
 		FUNC_ARG_MEMBERS_##N; \
@@ -449,6 +453,9 @@ FUNC_GENERATE_ALL( DEFINE_FUNCTOR_TEMPLATE );
 
 
 FUNC_GENERATE_ALL( DEFINE_MEMBER_FUNCTOR );
+
+#include "tier0/memdbgon.h"
+
 
 //-----------------------------------------------------------------------------
 //

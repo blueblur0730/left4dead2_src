@@ -139,7 +139,7 @@ ALLOC_CALL void *_calloc_base( size_t nCount, size_t nSize )
 	return pMem;
 }
 
-void *_realloc_base( void *pMem, size_t nSize )
+__declspec(restrict) void *_realloc_base( void *pMem, size_t nSize )
 {
 	return ReallocUnattributed( pMem, nSize );
 }

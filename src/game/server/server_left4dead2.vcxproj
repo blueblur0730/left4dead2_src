@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -66,7 +66,7 @@
       <AdditionalOptions>/MP</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>.\nextbot;.\nextbot\player;.\nextbot\path;.\terror;..\..\game\shared\terror;..\..\common;..\..\public;..\..\public\tier0;..\..\public\tier1;.\;..\..\game\shared;..\..\utils\common;$(IntDir);..\..\game\shared\cstrike\control;..\..\game\shared\cstrike;..\..\game\server\cstrike;..\..\game\server\cstrike\bot;..\..\game\server\cstrike\bot\states;..\..\game\shared\cstrike\bot;..\..\game\server\cstrike\hostage;..\..\game\server\cstrike\control</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=server;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=server;_DLL_EXT=.dll;DLLNAME=server;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;GAME_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;fopen=dont_use_fopen;sprintf=use_Q_snprintf_instead_of_sprintf;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead;BOTS;CSTRIKE_DLL;TERROR;TERRORANIMSTATE;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=$(MSBuildProjectDirectory);_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=server;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=server;_DLL_EXT=.dll;DLLNAME=server;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;GAME_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;fopen=dont_use_fopen;sprintf=use_Q_snprintf_instead_of_sprintf;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead;BOTS;CSTRIKE_DLL;TERROR;TERRORANIMSTATE;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=$(MSBuildProjectDirectory);_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
       <UndefinePreprocessorDefinitions>_DEBUG;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <ExceptionHandling>false</ExceptionHandling>
@@ -85,11 +85,11 @@
       <GenerateXMLDocumentationFiles>false</GenerateXMLDocumentationFiles>
       <BrowseInformation>false</BrowseInformation>
       <WarningLevel>Level4</WarningLevel>
-      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>CompileAsCpp</CompileAs>
       <BrowseInformationFile>$(IntDir)/</BrowseInformationFile>
       <ErrorReporting>Prompt</ErrorReporting>
-    </ClCompile>
+    <DisableSpecificWarnings>4456;4457;4458;4459;4838;4189;4805;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE</PreprocessorDefinitions>
       <Culture>1033</Culture>
@@ -161,7 +161,7 @@
       <CompileAs>CompileAsCpp</CompileAs>
       <BrowseInformationFile>$(IntDir)/</BrowseInformationFile>
       <ErrorReporting>Prompt</ErrorReporting>
-    </ClCompile>
+    <DisableSpecificWarnings>4456;4457;4458;4459;4838;4189;4805;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE</PreprocessorDefinitions>
       <Culture>1033</Culture>

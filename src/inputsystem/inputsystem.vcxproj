@@ -70,7 +70,7 @@ if ERRORLEVEL 1 exit 1</Command>
       <AdditionalOptions>/MP</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>..\common;..\public;..\public\tier0;..\public\tier1</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=inputsystem;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=inputsystem;_DLL_EXT=.dll;DLLNAME=inputsystem;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\inputsystem;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_HAS_ITERATOR_DEBUGGING=0;WIN32;_WIN32;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=inputsystem;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=inputsystem;_DLL_EXT=.dll;DLLNAME=inputsystem;BINK_VIDEO;AVI_VIDEO;WMV_VIDEO;VPCGAMECAPS=LEFT4DEAD2;PROJECTDIR=E:\visual_studio\left4dead2_src\src\inputsystem;_DLL_EXT=.dll;VPCGAME=left4dead2</PreprocessorDefinitions>
       <UndefinePreprocessorDefinitions>_DEBUG;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <ExceptionHandling>false</ExceptionHandling>
@@ -88,11 +88,11 @@ if ERRORLEVEL 1 exit 1</Command>
       <GenerateXMLDocumentationFiles>false</GenerateXMLDocumentationFiles>
       <BrowseInformation>false</BrowseInformation>
       <WarningLevel>Level4</WarningLevel>
-      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>CompileAsCpp</CompileAs>
       <BrowseInformationFile>$(IntDir)/</BrowseInformationFile>
       <ErrorReporting>Prompt</ErrorReporting>
-    </ClCompile>
+    <DisableSpecificWarnings>4456;4457;4458;4459;4838;4189;4805;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE</PreprocessorDefinitions>
       <Culture>1033</Culture>
@@ -185,7 +185,7 @@ if ERRORLEVEL 1 exit 1</Command>
       <CompileAs>CompileAsCpp</CompileAs>
       <BrowseInformationFile>$(IntDir)/</BrowseInformationFile>
       <ErrorReporting>Prompt</ErrorReporting>
-    </ClCompile>
+    <DisableSpecificWarnings>4456;4457;4458;4459;4838;4189;4805;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE</PreprocessorDefinitions>
       <Culture>1033</Culture>
